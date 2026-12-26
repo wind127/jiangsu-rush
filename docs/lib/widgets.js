@@ -103,17 +103,24 @@ export function drawRanks(list, teams, onPick, field = teams) {
 }
 
 export function chirp() {
+  const AudioEngine = globalThis.AudioContext ?? globalThis.webkitAudioContext
   let audio
   return {
+    available: typeof AudioEngine === 'function',
     enabled: false,
     async toggle() {
+      if (this.enabled) {
+        this.enabled = false
+        return false
+      }
       try {
-        audio ??= new AudioContext()
+        audio ??= new AudioEngine()
         await audio.resume()
-        this.enabled = !this.enabled
+        this.enabled = true
         this.play('ready')
       } catch {
         this.enabled = false
+        return null
       }
       return this.enabled
     },

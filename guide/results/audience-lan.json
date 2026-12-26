@@ -1,0 +1,19 @@
+{
+  "mode": "same-machine-private-ipv4",
+  "participants": 95,
+  "teams": 95,
+  "accepted": 96,
+  "streams": 95,
+  "allReadersMs": [
+    258,
+    276,
+    165,
+    129,
+    170,
+    203
+  ],
+  "minFrames": 30,
+  "streamErrors": 0,
+  "resultsAgree": true,
+  "matchedRankRows": 9025
+}

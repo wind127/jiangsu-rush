@@ -35,6 +35,9 @@ jobs:
       - name: Check the studio, the mobile controls and the 9:16 stage
         if: matrix.os == 'ubuntu-latest' && matrix.node == 24
         run: |
-          npx playwright install --with-deps --only-shell chromium
+          npx playwright install --with-deps --only-shell chromium firefox webkit
           npm run test:browser
+          npm run test:browser -- --browser=firefox
+          npm run test:browser -- --browser=webkit
+          npm run test:audience
           npm run test:rehearsal

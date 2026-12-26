@@ -9,6 +9,7 @@ import { $, el, btn, chirp, choosePlace, cityStandings, drawRanks, powerButtons,
 icons()
 const stage = new Stage($('.stage'))
 const sound = chirp()
+$('#sound').hidden = !sound.available
 const obs = new URL('./stage.html', location.href).href
 const panel = $('#panel')
 const body = $('#panelBody')
@@ -285,7 +286,10 @@ $('#help').onclick = () => {
 }
 
 $('#sound').onclick = async () => {
+  $('#sound').disabled = true
   const enabled = await sound.toggle()
+  $('#sound').disabled = false
+  if (enabled === null) return toast('浏览器无法播放音效，请检查声音权限。比赛可继续。')
   $('#sound').innerHTML = icon(enabled ? 'speaker' : 'mute') + '<span>' + (enabled ? '音效开' : '音效关') + '</span>'
   $('#sound').setAttribute('aria-label', enabled ? '关闭音效' : '开启音效')
   $('#sound').setAttribute('aria-pressed', String(enabled))

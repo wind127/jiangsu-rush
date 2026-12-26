@@ -1,0 +1,19 @@
+{
+  "mode": "loopback",
+  "participants": 95,
+  "teams": 95,
+  "accepted": 96,
+  "streams": 95,
+  "allReadersMs": [
+    299,
+    162,
+    302,
+    536,
+    163,
+    194
+  ],
+  "minFrames": 30,
+  "streamErrors": 0,
+  "resultsAgree": true,
+  "matchedRankRows": 9025
+}

@@ -8,8 +8,8 @@
 
 <p align="center">
   <strong><a href="https://wind127.github.io/jiangsu-rush/">立即试玩</a></strong>　·　
-  <strong><a href="https://github.com/wind127/jiangsu-rush/releases/download/v1.0.0/JiangsuRush-Windows-x64.zip">下载 Windows 便携版</a></strong>　·　
-  <a href="https://github.com/wind127/jiangsu-rush/releases/download/v1.0.0/JiangsuRush-demo.mp4">看 15 秒竖屏实录</a>
+  <strong><a href="https://github.com/wind127/jiangsu-rush/releases/latest/download/JiangsuRush-Windows-x64.zip">下载 Windows 便携版</a></strong>　·　
+  <a href="https://github.com/wind127/jiangsu-rush/releases/latest/download/JiangsuRush-demo.mp4">看 15 秒竖屏实录</a>
 </p>
 
 给**直播主播、同乡会主持人和社群活动组织者**做的互动小游戏。观众报家乡，程序自动分队、计分、排榜。主持人不用在弹幕里翻名字，也不用一边控场一边改表格。
@@ -22,7 +22,7 @@
 
 **想先玩一下？** [打开网页](https://wind127.github.io/jiangsu-rush/)，点「发送」加入昆山，再点「金龙」。点「单机开赛」可从零开一局。在线版在当前标签页运行，多人同场和直播接入请用本机版。
 
-**Windows x64 办赛**　[下载 ZIP](https://github.com/wind127/jiangsu-rush/releases/download/v1.0.0/JiangsuRush-Windows-x64.zip)，完整解压，双击 `启动.cmd`，打开 [本机主持台](http://127.0.0.1:3210/)。要让朋友扫码，改为双击 `手机同场.cmd`，再点主持台的「手机助力」。两个脚本选一个即可。[版本与校验和](https://github.com/wind127/jiangsu-rush/releases/tag/v1.0.0)
+**Windows x64 办赛**　[下载 ZIP](https://github.com/wind127/jiangsu-rush/releases/latest/download/JiangsuRush-Windows-x64.zip)，完整解压，双击 `启动.cmd`，打开 [本机主持台](http://127.0.0.1:3210/)。要让朋友扫码，改为双击 `手机同场.cmd`，再点主持台的「手机助力」。两个脚本选一个即可。[版本与校验和](https://github.com/wind127/jiangsu-rush/releases/latest)
 
 **一键部署 Prompt**　复制给能运行终端的 AI 助手。
 
@@ -73,6 +73,8 @@ OBS 浏览器源只显示画面。抖音适配器需要已有的授权程序提�
 | 独立模型对照计分、排名和动作结果 | 198,870 次对照，0 处差异 |
 | 旗帜互相遮挡 | 从 1 / 52,096 降到 0 / 52,096 |
 | 本机 8 并发事件请求 | 400 条全部入账，往返 p95 为 14.69 毫秒 |
+| 95 个模拟观众通过本机私有 IPv4 地址收榜 | 9,025 行最终排名全部一致，6 批更新最慢 276 毫秒 |
+| Chromium、Firefox、WebKit | 每个内核各通过 43 项本地浏览器检查 |
 | 真实计时彩排 | 30 秒、95 队、97 次有效助力，结束后锁分 |
 
 演示素材使用模拟事件。浏览器联调和本机协议测试未连接真实直播账号。运行 `npm test` 和 `npm run eval` 可复核核心规则与量化指标，完整环境见[复测说明](guide/EVALUATION.md#如何复测)。

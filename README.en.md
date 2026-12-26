@@ -8,8 +8,8 @@
 
 <p align="center">
   <strong><a href="https://wind127.github.io/jiangsu-rush/">Play in your browser</a></strong> ·
-  <strong><a href="https://github.com/wind127/jiangsu-rush/releases/download/v1.0.0/JiangsuRush-Windows-x64.zip">Get the Windows build</a></strong> ·
-  <a href="https://github.com/wind127/jiangsu-rush/releases/download/v1.0.0/JiangsuRush-demo.mp4">Watch 15 seconds of gameplay</a>
+  <strong><a href="https://github.com/wind127/jiangsu-rush/releases/latest/download/JiangsuRush-Windows-x64.zip">Get the Windows build</a></strong> ·
+  <a href="https://github.com/wind127/jiangsu-rush/releases/latest/download/JiangsuRush-demo.mp4">Watch 15 seconds of gameplay</a>
 </p>
 
 A party game for **streamers, reunion hosts and community organizers**. Players name their hometown. The game groups them into teams, tracks the scores and announces the winner, so you can host without counting chat messages or editing a spreadsheet.
@@ -22,7 +22,7 @@ A party game for **streamers, reunion hosts and community organizers**. Players 
 
 The game UI and chat commands are in Chinese. **[Try the demo](https://wind127.github.io/jiangsu-rush/)** by clicking 发送 (send), then 金龙 (dragon). Click 单机开赛 to start from zero. The online version runs in one tab. Use the local edition for a shared race, OBS or live chat.
 
-**Windows x64** — [Download the ZIP](https://github.com/wind127/jiangsu-rush/releases/download/v1.0.0/JiangsuRush-Windows-x64.zip), extract it in full and double-click `启动.cmd`. Open the [host desk](http://127.0.0.1:3210/). For a Wi-Fi event, launch `手机同场.cmd` instead and click 手机助力 to show the QR code. [Release notes and checksums](https://github.com/wind127/jiangsu-rush/releases/tag/v1.0.0)
+**Windows x64** — [Download the ZIP](https://github.com/wind127/jiangsu-rush/releases/latest/download/JiangsuRush-Windows-x64.zip), extract it in full and double-click `启动.cmd`. Open the [host desk](http://127.0.0.1:3210/). For a Wi-Fi event, launch `手机同场.cmd` instead and click 手机助力 to show the QR code. [Release notes and checksums](https://github.com/wind127/jiangsu-rush/releases/latest)
 
 **One-line deployment prompt** for an AI assistant with terminal access
 
@@ -71,6 +71,8 @@ A 95-way tie exposed a flag collision on a bend. After revising label placement,
 | Actions, scoring and ranks against an independent model | 0 discrepancies across 198,870 comparisons |
 | Overlapping flags | From 1 in 52,096 to 0 in 52,096 |
 | Local HTTP requests, concurrency 8 | 400 of 400 credited, 14.69 ms p95 round trip |
+| 95 simulated viewers using one computer’s private IPv4 address | All 9,025 final ranking rows matched. Slowest of six updates took 276 ms |
+| Chromium, Firefox and WebKit | 43 local browser checks passed on each engine |
 | Wall-clock rehearsal | 30 seconds, 95 teams, 97 actions, scores locked at the bell |
 
 The screenshots and clips use simulated events. Browser and protocol tests ran locally with fixtures. No real streaming accounts were connected. Run `npm test` and `npm run eval` for local checks. See the [full test setup](guide/EVALUATION.md#如何复测) for browser and adapter tests.

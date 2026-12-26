@@ -4,11 +4,17 @@ import { createServer } from 'node:http'
 import { spawnSync } from 'node:child_process'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { chromium } from 'playwright'
+import { chromium, firefox, webkit } from 'playwright'
 import { assets } from '../lib/http.mjs'
 import { startServer } from '../server.mjs'
 
-const captures = process.env.CAPTURE_DIR
+const engines = { chromium, firefox, webkit }
+const engine = process.argv.find(arg => arg.startsWith('--browser='))?.slice('--browser='.length) || 'chromium'
+if (!Object.hasOwn(engines, engine)) throw new Error('Choose --browser=chromium, --browser=firefox or --browser=webkit')
+// Playwright WebKit injects an inline "body {}" stylesheet for screenshots.
+// Keep the production CSP and all console checks intact on that engine.
+const captures = engine === 'webkit' ? null : process.env.CAPTURE_DIR
+if (!captures && process.env.CAPTURE_DIR) console.warn('WebKit 仅运行检查。请用 Chromium 导出页面截图。')
 if (captures) mkdirSync(captures, { recursive: true })
 const checks = []
 const timings = {}
@@ -36,7 +42,7 @@ function check(name, value) {
 }
 async function page(width, height) {
   const p = await browser.newPage({ viewport: { width, height }, locale: 'zh-CN' })
-  p.setDefaultTimeout(14000)
+  p.setDefaultTimeout(24000)
   p.on('pageerror', error => errors.push(error.message))
   p.on('console', e => {
     if (e.type() === 'error' && !e.text().includes('ERR_INTERNET_DISCONNECTED')) errors.push(e.text())
@@ -104,9 +110,16 @@ async function journey() {
     await responsive(host, ...size)
     if (size[0] === 390 || size[0] === 1280) await capture(host, 'layout-' + size[0])
   }
-  await host.click('#sound')
-  check('可开启合成音效', await host.getAttribute('#sound', 'aria-pressed') === 'true')
-  await host.click('#sound')
+  const sound = await host.evaluate(() => typeof (globalThis.AudioContext ?? globalThis.webkitAudioContext) === 'function')
+  if (sound) {
+    await host.click('#sound')
+    await host.locator('#sound[aria-pressed=true]').waitFor()
+    await host.click('#sound')
+    await host.locator('#sound[aria-pressed=false]').waitFor()
+    check('可开启与关闭合成音效', await host.isEnabled('#sound'))
+  } else {
+    check('无 Web Audio 接口时隐藏音效开关', await host.isHidden('#sound'))
+  }
   await host.click('#help')
   check('道具说明', await host.locator('.power-row').count() === 5)
   await host.keyboard.press('Escape')
@@ -252,11 +265,17 @@ async function journey() {
   for (const p of [phone, host, obs]) await p.close()
 
   const solo = await page(1366, 768)
+  await solo.addInitScript(() => {
+    for (const key of ['AudioContext', 'webkitAudioContext']) {
+      Object.defineProperty(globalThis, key, { configurable: true, value: undefined })
+    }
+  })
   let apiCalls = 0
   solo.on('request', r => { if (r.url().includes('/api/')) apiCalls++ })
   await solo.emulateMedia({ reducedMotion: 'reduce' })
   await solo.goto(pages)
   await ready(solo)
+  check('静态试玩在无音频环境中仍可操作', await solo.isHidden('#sound') && await solo.isEnabled('#send'))
   check('静态试玩隐藏本机接入', await solo.isHidden('#mobile') && await solo.isVisible('#getApp'))
   await solo.click('#send')
   await waitText(solo, '#reply', '100')
@@ -274,9 +293,9 @@ async function journey() {
 }
 
 try {
-  browser = await chromium.launch({ headless: true })
+  browser = await engines[engine].launch({ headless: true })
   await journey()
-  console.log(JSON.stringify({ browser: browser.version(), passed: checks.length, timings, checks }, null, 2))
+  console.log(JSON.stringify({ engine, browser: browser.version(), passed: checks.length, timings, checks }, null, 2))
 } catch (error) {
   console.error('Last checks:', checks.slice(-3), errors)
   for (const context of browser?.contexts() ?? []) {

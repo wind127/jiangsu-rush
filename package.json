@@ -1,6 +1,6 @@
 {
   "name": "jiangsu-rush",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "苏乡冲顶 · A chat-powered hometown race for Jiangsu, with an OBS stage and phone controls",
   "type": "module",
   "private": true,
@@ -14,6 +14,7 @@
     "test": "node --test",
     "eval": "node scripts/evaluate.mjs",
     "test:browser": "node scripts/browser.mjs",
+    "test:audience": "node scripts/audience.mjs",
     "test:rehearsal": "node scripts/rehearse.mjs"
   },
   "devDependencies": {

@@ -2,9 +2,9 @@
 
 一场比赛需要答对四个问题。有没有加错队？最后一秒会不会多算分？能不能一眼找到刚助力的队？手机、主持台和投屏看到的是不是同一局？
 
-2026-12-26 在 Windows x64 上用 Node.js 22.17.1 和无界面 Chromium 161 复测。使用可重放的合成事件，不含平台用户数据。以下数字来自同一轮发布前检查。时间会随硬件、系统负载和浏览器而变化。
+2026-12-26 在 Windows x64 上用 Node.js 22.17.1 和三种无界面浏览器复测。使用可重放的合成事件，不含平台用户数据。v1.0.1 保留首版的计分与布局报告，新增多浏览器和 95 路收榜测试。时间会随硬件、系统负载和浏览器而变化。
 
-[初次报告](results/baseline.json) · [最终 25 项指标](results/engine.json) · [浏览器逐项记录](results/browser.json) · [真实计时彩排](results/rehearsal.json)
+[初次报告](results/baseline.json) · [最终 25 项指标](results/engine.json) · [真实计时彩排](results/rehearsal.json) · [95 路收榜](results/audience-lan.json)
 
 ## 验收标准与结果
 
@@ -39,6 +39,17 @@
 
 这些数字不代表可同时接入的手机数、直播平台端到端延迟或公网吞吐。计分引擎单局上限为 12,000 个参与标识、60,000 次有效动作，服务上限为 150 条同时在线的赛况流。使用实际活动网络前请先小规模试跑。
 
+### 95 个模拟观众如何收榜
+
+[观众测试](../scripts/audience.mjs)打开 95 条独立的 SSE 连接，分五批给全部区县各派一人，每批 19 人，批次间等待 1.1 秒，再让第一位观众单独加油。每批从开始发送计时，直到最后一条连接收到并解析出预期的助力数和队伍数。要求六次均在 2.5 秒内完成。结束时核对每条连接的全榜和助力总数，共 9,025 行排名，全部要与服务端最终记录相同。
+
+| 同一台电脑上的路径 | 有效助力 | 6 批中最慢一次 | 流错误 |
+| --- | ---: | ---: | ---: |
+| [回环地址](results/audience.json) | 96 | 536 毫秒 | 0 |
+| [本机私有 IPv4 地址](results/audience-lan.json) | 96 | 276 毫秒 | 0 |
+
+两个结果都只涉及本机进程，不能代替现场 Wi-Fi 实测。两个数字的差别可能来自当时的系统负载和每 200 毫秒推送一次的时机。
+
 ## 测试让项目改了什么
 
 | 观察 | 修改与复验 |
@@ -48,6 +59,17 @@
 | 更密集的输入下，30,000 帧中有 70 帧队尾位置为负，3 帧面部进入顶部信息区，38 帧旗帜挡脸 | 为后排预留间距，靠近顶部时缩小跳跃幅度，用障碍物边界补充放旗位置。相同输入复测均为 0 |
 | 搜索完整榜单时，排在筛选结果首行的队伍被标成冠军色 | 徽章、名次和进度均按全榜计算。浏览器测试筛选非前三名的东台并核验 |
 | 图片和字体解码前，浏览器可能先显示空画布 | 先保留山水背景，资源就绪再绘制。测试等待画布首帧，采样明暗和颜色分布，防止只检查到空的 canvas |
+| Windows 无界面 WebKit 缺少 Web Audio，按钮点击后没有声音或说明 | 缺少接口时隐藏开关，初始化失败时提示检查权限。三种浏览器均额外模拟无音频环境，确认仍能完成单机赛 |
+
+## 浏览器与彩排
+
+| Playwright 内核及原始报告 | 通过 | 首帧 | 一次手机选队到投屏页显示 |
+| --- | ---: | ---: | ---: |
+| [Chromium 161](results/browser.json) | 43 / 43 | 805 毫秒 | 336 毫秒 |
+| [Firefox 162](results/firefox.json) | 43 / 43 | 1,488 毫秒 | 330 毫秒 |
+| [WebKit 27.2](results/webkit.json) | 43 / 43 | 740 毫秒 | 291 毫秒 |
+
+表中每个时间来自一次观测，包含自动化调度耗时。首帧从发起导航计时到赛场就绪。选队到投屏按手机点击到主持台榜单和投屏画布的无障碍说明都出现对应队名计时，门槛是 2.5 秒。不据此比较浏览器速度。
 
 [浏览器测试](../scripts/browser.mjs)覆盖 320×640 至 1440×900 共七组主持台尺寸，另开 390×844 观众窗口和 1080×1920 投屏窗口。验证扫码邀请、观众加油、切换家乡、反超、暂停、刷新、换局与纯静态子目录试玩。时钟由测试控制，跨端同步经本机 HTTP 和 SSE 完成。附加的 OpenCV 检查会独立解码真实二维码像素，校验临时邀请后即丢弃。
 
@@ -63,14 +85,18 @@
 npm ci --ignore-scripts
 npm test
 npm run eval
-npx playwright install --only-shell chromium
+npx playwright install --only-shell chromium firefox webkit
 npm run test:browser
+npm run test:browser -- --browser=firefox
+npm run test:browser -- --browser=webkit
+npm run test:audience
 npm run test:rehearsal
 ```
 
 - `node scripts/evaluate.mjs --json` 输出机器可读报告。任何指标未达标，脚本会以非零状态退出。可通过 `node --input-type=module -e "import {crowd} from './scripts/crowd.mjs'; console.log(crowd(123))"` 替换满员测试种子。
-- `node scripts/browser.mjs --decode-qr` 增加二维码解码，要求 Python 环境能导入 `cv2` 和 `numpy`。常规 CI 只检查二维码生成。用 `CAPTURE_DIR` 指定截图目录。Linux 上可用 `npx playwright install --with-deps --only-shell chromium` 补齐系统依赖。
+- `node scripts/browser.mjs --browser=chromium --decode-qr` 增加二维码解码，要求 Python 环境能导入 `cv2` 和 `numpy`。浏览器可换成 `firefox` 或 `webkit`。常规 CI 每个内核运行 42 项，另加独立解码后是 43 项。可给 Chromium 设置 `CAPTURE_DIR` 指定截图目录。Playwright 的 WebKit 截图会注入临时样式，项目保留原有内容安全策略，在该内核只运行检查。Linux 上可在 `install` 后加 `--with-deps` 补齐系统依赖。
+- `npm run test:audience` 使用本机回环地址。只在可信网络运行 `npm run test:audience -- --lan`，该选项使用本机私有 IPv4 地址。脚本启动独立的临时比赛，不影响正在主持的场次。
 - 运行 `node scripts/showcase.mjs` 生成主页动图与 MP4，另需支持 libwebp_anim 和 libx264 的 FFmpeg。可用 `FFMPEG` 指定可执行文件，用 `MEDIA_DIR` 指定新的输出目录。录像直接调用游戏的绘制函数，按脚本输入助力，第 12 秒提前结算。
-- [CI 配置](../.github/workflows/ci.yml)在 Windows 和 Linux 验证核心套件，在 Linux 额外运行 Chromium 与彩排。便携包的检查见[构建指南](RELEASE.md)。
+- [CI 配置](../.github/workflows/ci.yml)在 Windows 和 Linux 验证核心套件，在 Linux 额外运行三种浏览器、95 路收榜测试与彩排。便携包的检查见[构建指南](RELEASE.md)。
 
-本次测试使用合成消息、独立浏览器窗口和模拟的本地协议端点。尚未在真实直播账号、实体手机的 Wi-Fi 链路、OBS 桌面客户端或其他浏览器内核中验收。
+本次测试使用合成消息、独立浏览器窗口和模拟的本地协议端点。尚未在真实直播账号、实体手机的 Wi-Fi 链路或 OBS 桌面客户端中验收。Windows 上的 Playwright WebKit 运行结果也不能直接代表 iOS Safari。

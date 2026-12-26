@@ -1,6 +1,6 @@
 {
   "name": "jiangsu-rush",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "苏乡冲顶 · A chat-powered hometown race for Jiangsu, with an OBS stage and phone controls",
   "type": "module",
   "private": true,
@@ -11,6 +11,14 @@
   "scripts": {
     "start": "node server.mjs",
     "lan": "node server.mjs --lan",
+    "live": "node live.mjs",
+    "live:stop": "node live.mjs --stop",
+    "prepare:dyhub": "node scripts/prepare-dyhub.mjs",
+    "test:verify-hub": "node scripts/verify-dyhub.mjs",
+    "test:dyhub": "node scripts/dyhub-check.mjs",
+    "test:replay": "node scripts/dyhub-replay.mjs",
+    "test:live-browser": "node scripts/live-browser.mjs",
+    "test:live-package": "node scripts/live-package.mjs",
     "test": "node --test",
     "eval": "node scripts/evaluate.mjs",
     "test:browser": "node scripts/browser.mjs",

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>DyHub · 苏乡冲顶</title>
+  <link rel="stylesheet" href="/dashboard.css">
+  <script type="module" src="/dashboard.js"></script>
+</head>
+<body>
+  <main>
+    <header><strong>苏乡冲顶</strong><span>本机管理</span></header>
+    <h1>DyHub</h1>
+    <p>回到主持台的「直播接入」连接本人或已获授权的抖音直播间。这里可以查看连接、登录或停止采集。</p>
+    <section aria-labelledby="live">
+      <h2 id="live">直播间</h2>
+      <p id="empty">正在读取房间状态…</p>
+      <ul id="rooms"></ul>
+      <p class="hint">结束互动时先在主持台点「停止接收」，再在这里停止采集。</p>
+    </section>
+    <section aria-labelledby="profile">
+      <h2 id="profile">默认 <small>专用浏览器配置</small></h2>
+      <p>未登录可能缺少礼物消息。如需登录，请先停采，点下方按钮打开独立浏览器窗口。自行在抖音网页完成登录或退出后，关闭该窗口再连接。</p>
+      <button id="login" disabled>打开抖音登录页</button>
+      <p class="hint">登录状态由本机专用浏览器保管。请勿分享运行过的目录。本页不会读取或显示登录凭据。</p>
+    </section>
+    <footer role="status" id="status"></footer>
+  </main>
+</body>
+</html>

@@ -1,6 +1,7 @@
 苏乡冲顶 · Windows x64 便携版
 
-先完整解压，再双击「启动.cmd」。保持终端窗口开启，在浏览器打开
+先完整解压。单机、手机同场、抖音联动选一种启动方式。
+单机双击「启动.cmd」。保持终端窗口开启，在浏览器打开
 http://127.0.0.1:3210/
 
 开局
@@ -13,18 +14,32 @@ http://127.0.0.1:3210/
   在电脑主持台点「手机助力」，让现场观众扫码。如防火墙询问，仅允许专用网络。
   邀请链接仅给现场参与者，不要公开端口或给应用配置公网转发。
 
+抖音联动（可选）
+  需要已安装的 Chrome 或 Edge。双击「直播联动.cmd」，等待主持台和本机 DyHub 就绪。
+  在「直播接入」填写本人或已获授权的房间号或 https://live.douyin.com/ 开头的完整网址。
+  主动连接后才访问房间。关闭面板，点「正式开赛」，让观众发「加昆山」，稍候再发「加油」。
+  如需登录，先停止接收并在 DyHub 控制台停止采集，点「打开抖音登录页」。
+  在独立窗口中自行登录或退出，关闭窗口后再连接。请勿转发运行过的目录或 .runtime。
+  主持台「停止接收」只取消订阅。需在 DyHub 控制台停止采集，或双击「停止联动.cmd」同时退出。
+  联动版遇到端口冲突会自动换端口，请以启动窗口的实际网址为准。
+  要同时用手机扫码，请在可信 Wi-Fi 下首次启动时运行 .\直播联动.cmd --lan
+  DyHub 是第三方浏览器工具，不含平台权限。网页变化、账号状态可能导致缺消息或掉线。
+  请先彩排，勿用作付费结算。所有道具都可免费获得。
+
 OBS
   添加浏览器源，宽 1080、高 1920，地址为
   http://127.0.0.1:3210/stage.html
-  接入直播弹幕需另配有权限的事件源。本包不提供任何平台登录或推流工具。
-  本机事件接口可在解压目录运行 .\runtime\node.exe server.mjs --bridge 启用。
+  也可在主持台复制 OBS 地址。OBS 只负责展示赛场。
+  已有授权事件源可另用 .\runtime\node.exe server.mjs --bridge 开启本机事件接口。
 
 按 Ctrl+C 停止服务。正在进行的比赛不会恢复。已结算的本机战绩保存在 .runtime 目录。
 端口冲突时在本目录的 PowerShell 运行 .\启动.cmd --port 3211，改用终端打印的地址。
 
 源码和直播接入说明
 https://github.com/wind127/jiangsu-rush
+https://github.com/wind127/jiangsu-rush/blob/main/guide/DYHUB.md
 https://github.com/wind127/jiangsu-rush/blob/main/guide/INTEGRATIONS.md
 
 本包内含 Node.js 24.24.0 的 Windows x64 官方运行时。许可证见 runtime/LICENSE。
 项目许可证见 LICENSE，题字字体许可证见 docs/assets/OFL.txt。
+内置第三方组件及修改说明见 vendor/dyhub/LICENSE 和 vendor/dyhub/THIRD-PARTY.txt。

@@ -1,6 +1,6 @@
 # 从主持台到直播间
 
-只想和现场朋友玩，直接看[手机同场](#手机同场)。如果要把观众发的弹幕变成比赛动作，需要另配有权限的事件源。OBS 浏览器源负责显示画面。
+想在抖音房间里用弹幕选队，先看 [Windows 直播联动与 DyHub 接入](DYHUB.md)。现场活动可用[手机同场](#手机同场)。下面也介绍已有授权程序如何接入本机事件接口。OBS 浏览器源负责显示画面。
 
 ## 开播前试一局
 
@@ -49,7 +49,7 @@ node adapters/install-blivechat.mjs "./blivechat" 123456
 
 ### 抖音直播伴侣事件
 
-这是已有授权程序的输入适配器。请先了解平台的[互动玩法接入条件](https://developer.open-douyin.com/docs/resource/zh-CN/interaction/introduction/live-play/)和[直播伴侣开发指南](https://developer.open-douyin.com/docs/resource/zh-CN/live-interactive-tools/development/tutorial/live-tool-guide)。项目不包含平台审核资格、直播伴侣插件安装包、管道 SDK 或直播间抓取工具。仅输入房间号无法接收抖音弹幕。
+本节只适用于已有授权程序的标准输入适配器。请先了解平台的[互动玩法接入条件](https://developer.open-douyin.com/docs/resource/zh-CN/interaction/introduction/live-play/)和[直播伴侣开发指南](https://developer.open-douyin.com/docs/resource/zh-CN/live-interactive-tools/development/tutorial/live-tool-guide)。项目不包含平台审核资格、直播伴侣插件安装包或管道 SDK。要按房间号接收互动，请单独使用 [DyHub](DYHUB.md)，避免两个来源重复计分。
 
 在源码目录执行 `node adapters/douyin.mjs`，非默认端口可追加端口号。把已授权程序收到的 `OPEN_LIVE_DATA` 事件以 UTF-8 JSON 逐行写入进程的标准输入，一行一个事件。也可以手动粘贴这条虚构消息，按回车测试。
 

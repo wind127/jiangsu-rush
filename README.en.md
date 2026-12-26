@@ -14,7 +14,7 @@
 
 A party game for **streamers, reunion hosts and community organizers**. Players name their hometown. The game groups them into teams, tracks the scores and announces the winner, so you can host without counting chat messages or editing a spreadsheet.
 
-- **On stream** — Show a clean 9:16 stage in OBS and keep the controls and full standings on your own screen.
+- **On stream** — Connect a Douyin room through local DyHub. Show the 9:16 stage in OBS and keep the controls and full standings on your screen. [See the setup](guide/DYHUB.md)
 - **In the room** — Friends on the same Wi-Fi scan a QR code and play in a mobile browser. No app or account needed.
 - **Across Jiangsu** — Race as 13 cities or 95 county-level teams. Nanjing and Xuzhou both have a Gulou district. The game asks players to specify which one they mean.
 
@@ -24,10 +24,18 @@ The game UI and chat commands are in Chinese. **[Try the demo](https://wind127.g
 
 **Windows x64** — [Download the ZIP](https://github.com/wind127/jiangsu-rush/releases/latest/download/JiangsuRush-Windows-x64.zip), extract it in full and double-click `启动.cmd`. Open the [host desk](http://127.0.0.1:3210/). For a Wi-Fi event, launch `手机同场.cmd` instead and click 手机助力 to show the QR code. [Release notes and checksums](https://github.com/wind127/jiangsu-rush/releases/latest)
 
+**Douyin on Windows** — Launch `直播联动.cmd` instead. Enter the number of a room you own or have permission to use, click 连接直播间 and start a scored round with 正式开赛. Double-click `停止联动.cmd` to exit both services. The bundled third-party DyHub reader needs Chrome or Edge. It has been tested with synthetic messages only. Rehearse with your own account before going live. [Setup and screenshots](guide/DYHUB.md)
+
 **One-line deployment prompt** for an AI assistant with terminal access
 
 ```text
 Run https://github.com/wind127/jiangsu-rush locally, check /health and give me the host and OBS URLs.
+```
+
+**Windows streaming prompt**
+
+```text
+Verify and run the latest Windows live bundle from https://github.com/wind127/jiangsu-rush. Return the host, OBS and DyHub URLs without signing in or joining a room.
 ```
 
 **From source** — Git and Node.js 22.13+ are enough to host a race. The core game requires no package installation or database.
@@ -43,9 +51,10 @@ node server.mjs
 | Host a round | Open the [host desk](http://127.0.0.1:3210/), click 正式开赛, choose 区县赛 (county-level teams) or 城市赛 (cities), select 30 seconds to 10 minutes and press 开始比赛 |
 | Show the race | On the same computer, add an OBS Browser Source at `http://127.0.0.1:3210/stage.html` and set its size to 1080 × 1920. For a projector click 投屏赛场 |
 | Invite phones | Start with `node server.mjs --lan`. Share the invitation only on trusted Wi-Fi. Each restart generates a new invitation |
-| Connect live chat | Start with `node server.mjs --bridge`. The [integration guide](guide/INTEGRATIONS.md) covers the optional blivechat plugin, authorized Douyin event input and the local HTTP API |
+| Receive Douyin chat | Choose 直播接入 if DyHub already runs locally, or [build the paired edition](guide/DYHUB.md) |
+| Connect other sources | Use `node server.mjs --bridge` for the optional [blivechat plugin, authorized Douyin companion input or HTTP API](guide/INTEGRATIONS.md) |
 
-OBS displays the stage. Importing Douyin messages requires your own approved companion integration. No platform permissions are bundled. Use `--port 3211` if the default port is busy. Press `Ctrl+C` to stop. Completed records stay local. An active round ends when you stop the service.
+OBS displays the stage. No platform permissions are bundled. Use `--port 3211` in standalone mode if the default port is busy. The paired launcher selects available ports automatically. Press `Ctrl+C` to stop. Completed records stay local. An active round ends when you stop the service.
 
 ## Host a round
 
@@ -73,6 +82,7 @@ A 95-way tie exposed a flag collision on a bend. After revising label placement,
 | Local HTTP requests, concurrency 8 | 400 of 400 credited, 14.69 ms p95 round trip |
 | 95 simulated viewers using one computer’s private IPv4 address | All 9,025 final ranking rows matched. Slowest of six updates took 276 ms |
 | Chromium, Firefox and WebKit | 43 local browser checks passed on each engine |
+| Offline DyHub tests | 95 teams, 190 actions scored, 190 duplicates ignored. Each browser engine passed 15 additional checks |
 | Wall-clock rehearsal | 30 seconds, 95 teams, 97 actions, scores locked at the bell |
 
 The screenshots and clips use simulated events. Browser and protocol tests ran locally with fixtures. No real streaming accounts were connected. Run `npm test` and `npm run eval` for local checks. See the [full test setup](guide/EVALUATION.md#如何复测) for browser and adapter tests.

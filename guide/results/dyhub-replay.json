@@ -1,0 +1,16 @@
+{
+  "source": "synthetic local browser frames",
+  "loads": 1,
+  "blocked": 0,
+  "preloaded": true,
+  "gzip": true,
+  "accepted": 4,
+  "comboOnce": true,
+  "meters": 654,
+  "stopped": true,
+  "statuses": [
+    "connecting",
+    "live",
+    "stopped"
+  ]
+}

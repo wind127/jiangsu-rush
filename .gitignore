@@ -8,6 +8,7 @@ test-results/
 playwright-report/
 coverage/
 dist/
+/vendor/dyhub/
 .DS_Store
 Thumbs.db
 *.tmp

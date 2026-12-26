@@ -78,7 +78,7 @@
           <button id="stageLink" type="button"><i data-icon="monitor"></i>投屏赛场</button>
           <button id="copyOBS" type="button"><i data-icon="copy"></i>复制 OBS 地址</button>
           <button id="mobile" type="button"><i data-icon="qr"></i>手机助力</button>
-          <button id="bridge" type="button"><i data-icon="plug"></i>直播接入</button>
+          <button id="bridge" type="button" aria-haspopup="dialog"><i data-icon="plug"></i>直播接入</button>
           <a id="getApp" href="https://github.com/wind127/jiangsu-rush#快速开始" target="_blank" rel="noopener" hidden><i data-icon="download"></i>在本机开赛</a>
         </footer>
       </article>
@@ -96,6 +96,53 @@
     </div>
     <div id="panelBody"></div>
   </dialog>
+
+  <template id="liveSource">
+    <div id="liveDesk">
+      <div class="dy-head">
+        <div class="row">
+          <h3>抖音直播间</h3>
+          <strong id="dyStatus" role="status">读取中</strong>
+        </div>
+        <div id="dyCurrentRoom" hidden></div>
+        <div id="dyMessage"></div>
+        <dl id="dyCounts" aria-label="本次订阅累计互动条数" hidden>
+          <div><dt>已计分</dt><dd id="dyAccepted">0</dd></div>
+          <div><dt>已忽略</dt><dd id="dyIgnored">0</dd></div>
+          <div><dt>处理失败</dt><dd id="dyFailed">0</dd></div>
+        </dl>
+      </div>
+      <form id="dyForm" method="dialog">
+        <div id="dyJoin">
+          <label for="dyRoom">房间号或完整直播间网址</label>
+          <input id="dyRoom" type="text" maxlength="2048" placeholder="如 123456，或粘贴网址" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="dyConsent dyError" required>
+          <div id="dyConsent">仅限本人或已获授权的直播间。连接后，第三方工具 DyHub 将在本机采集直播互动消息。</div>
+        </div>
+        <div id="dyError" role="alert" hidden></div>
+        <button id="dyConnect" type="submit" class="primary jade wide" disabled><i data-icon="plug"></i>连接直播间</button>
+        <button id="dyDisconnect" type="button" class="primary wide" hidden>停止接收</button>
+      </form>
+      <p id="dyRace"></p>
+      <div class="dy-local">
+        <div class="row">
+          <strong id="dySetup"></strong>
+          <a id="dyConsole" class="link" target="_blank" rel="noopener noreferrer" hidden>DyHub 控制台<i data-icon="next"></i></a>
+        </div>
+        <div>未登录可能漏收礼物。关闭弹窗不影响接收。停止接收后，请到 DyHub 控制台停止采集。</div>
+        <details id="dySignIn" hidden>
+          <summary>如何登录内置 DyHub？</summary>
+            <p>内置版使用独立的浏览器配置。先停止接收和采集，再到 DyHub 控制台点「打开抖音登录页」。自行登录后关闭专用窗口，再连接直播间。请勿分享使用过的目录。</p>
+        </details>
+      </div>
+      <details>
+        <summary>B 站和其他事件源</summary>
+        <p id="bridgeTip"></p>
+        <code id="bridgeExample"></code>
+        <p>可用 blivechat 插件转发 B 站消息。其他平台需提供已授权的事件源。OBS 地址只输出赛场画面。</p>
+        <a id="bridgeGuide" class="link" target="_blank" rel="noopener noreferrer">查看直播接入指南<i data-icon="next"></i></a>
+      </details>
+    </div>
+  </template>
 
   <template id="newGame">
     <form class="game-options">

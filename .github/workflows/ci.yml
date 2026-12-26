@@ -32,6 +32,23 @@ jobs:
       - run: npm test
       - name: Score, layout and transport gates
         run: npm run eval
+      - name: Build the pinned local DyHub reader and test it with offline fixtures
+        if: matrix.os == 'windows-latest' && matrix.node == 24
+        shell: pwsh
+        run: |
+          git clone --no-checkout https://github.com/ymstar/dyhub.git ../dyhub
+          if ($LASTEXITCODE) { throw 'DyHub checkout failed' }
+          npm run prepare:dyhub -- ../dyhub vendor/dyhub
+          if ($LASTEXITCODE) { throw 'DyHub build failed' }
+          $pin = (Select-String '^DYHUB_MANIFEST = "([a-f0-9]+)"' scripts/package-windows.py).Matches[0].Groups[1].Value
+          if ((Get-FileHash vendor/dyhub/manifest.json).Hash -ne $pin) { throw 'Release manifest mismatch' }
+          npm run test:verify-hub
+          if ($LASTEXITCODE) { throw 'DyHub lifecycle check failed' }
+          npm run test:dyhub
+          if ($LASTEXITCODE) { throw 'DyHub routing check failed' }
+          $env:DYHUB_CHROME = (Get-Command chrome.exe -ErrorAction SilentlyContinue).Source
+          if (!$env:DYHUB_CHROME) { $env:DYHUB_CHROME = Join-Path $env:ProgramFiles 'Google\Chrome\Application\chrome.exe' }
+          npm run test:replay
       - name: Check the studio, the mobile controls and the 9:16 stage
         if: matrix.os == 'ubuntu-latest' && matrix.node == 24
         run: |
@@ -39,5 +56,8 @@ jobs:
           npm run test:browser
           npm run test:browser -- --browser=firefox
           npm run test:browser -- --browser=webkit
+          npm run test:live-browser
+          npm run test:live-browser -- --browser=firefox
+          npm run test:live-browser -- --browser=webkit
           npm run test:audience
           npm run test:rehearsal

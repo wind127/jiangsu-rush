@@ -77,6 +77,20 @@
 
 ![95 队参赛的最后冲刺](../media/sprint.webp)
 
+## v1.1.0 直播联动评测
+
+测试全部使用合成消息，覆盖三段不同的路径，不能据此估算抖音平台的延迟、可用性或付费礼物到达率。
+
+| 入口 | 通过条件与结果 |
+| --- | --- |
+| [无头浏览器的本地二进制回放](results/dyhub-replay.json) | 页面加载前到达的压缩弹幕成功选队，点赞、关注、玫瑰各计一次，同组第二条玫瑰不计。4 次有效操作加 4 秒自动跑动，共 654 米 |
+| [DyHub 事件总线和 WebSocket 分发](results/dyhub-check.json) | 95 队加入并点赞，再重发每条消息。190 条计分、190 条忽略、0 条失败。本机从每批首次发布到同一个订阅者收齐赛况，入队 132 毫秒、点赞 203 毫秒 |
+| 主持台、手机与 OBS 的联动 | 模拟 DyHub，[Chromium](results/live-chromium.json)、[Firefox](results/live-firefox.json)、[WebKit](results/live-webkit.json) 各通过 15 项，包括 320 像素宽度操作、换页、断线、重复消息与公共信息隔离 |
+
+首轮回放暴露两个时序问题。先加载页面再监听时，首条「加昆山」丢失。把监听提前后，已结束的房间可能在页面确认状态前误计一条。现在打开页面前就监听，确认开播后按原接收时间转发，最多暂存 512 条或 1 MiB。下播、加载失败和暂存超限时整批丢弃。8 个模拟页面覆盖这些连接状态及旧会话迟到消息，另用 513 条早到消息检验超限处理。
+
+按[构建说明](RELEASE.md)准备组件，运行 `npm run test:verify-hub`、`npm run test:dyhub` 和 `npm run test:replay`。浏览器检查可在安装 Playwright 浏览器后运行 `npm run test:live-browser`，再分别加 `-- --browser=firefox` 和 `-- --browser=webkit`。Windows 包另在无全局 Node 的解压目录验证启动、重复启动、端口占用和关闭，未使用真实账号。
+
 ## 如何复测
 
 从检出目录执行。只测核心可以直接运行 `node --test` 和 `node scripts/evaluate.mjs`，没有安装 `ws` 时跳过一项 WebSocket 测试。完整流程需要 Node.js 22.13+，首次安装浏览器需要联网。

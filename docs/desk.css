@@ -189,6 +189,51 @@ dialog::backdrop { background: #021f25aa; backdrop-filter: blur(4px); }
 #fullRanks { max-height: 44dvh; }
 #panelBody .history { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 12px; font-size: 14px; }
 
+#liveDesk { font-size: 14px; line-height: 1.65; overflow-wrap: anywhere; }
+.dy-head {
+  border-radius: 12px; border: 1px solid #dddbbf; padding: 13px 16px;
+  background: linear-gradient(106deg, #fff5dc 2%, #fff8e7ed 44%, #fffae5a6), url(assets/yunshan.webp) center 31% / cover;
+}
+#liveDesk h3 { font-size: 18px; margin: 0; }
+#dyStatus {
+  display: inline-flex; align-items: center; gap: 7px; border-radius: 20px;
+  padding: 3px 11px; background: #fffef6; box-shadow: 0 1px 3px #143c3b1a; font-size: 13px;
+}
+#dyStatus::before {
+  content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor;
+}
+#dyStatus[data-status="idle"] { color: var(--muted); }
+:is(#bridge, #dyStatus):is([data-status="receiving"], [data-status="subscribed"]) { color: #006457; }
+:is(#bridge, #dyStatus):is([data-status="connecting"], [data-status="retrying"]) { color: #905409; }
+:is(#bridge, #dyStatus):is([data-status="offline"], [data-status="error"]) { color: var(--red); }
+#bridge:is([data-status="receiving"], [data-status="subscribed"]) { background: #d5ebda; }
+#bridge[data-status]:not([data-status="idle"]) svg { display: none; }
+#bridge[data-status]:not([data-status="idle"])::before {
+  content: ""; width: 9px; height: 9px; background: currentColor; border-radius: 50%; margin: 5px;
+}
+#dyMessage:not(:empty), #dyCurrentRoom { font-size: 13px; margin-top: 4px; }
+#dyCurrentRoom { font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums; }
+#dyCounts { display: flex; margin: 12px 0 0; border-top: 1px solid #9984564d; padding-top: 10px; }
+#dyCounts div { flex: 1; text-align: center; font-size: 13px; }
+#dyCounts div + div { border-left: 1px solid #9984564d; }
+#dyCounts dd { margin: 0; font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; }
+#dyAccepted { color: var(--jade); }
+#dyForm label { display: block; margin: 15px 0 7px; font-weight: 650; }
+#panelBody #dyRoom { margin: 0 0 8px; font-variant-numeric: tabular-nums; }
+#dyRoom:focus-visible { outline: 2px solid var(--jade); outline-offset: 2px; }
+#dyConsent, .dy-local { color: var(--muted); font-size: 13px; }
+#dyError { color: var(--red); margin-top: 8px; }
+#dyRace { margin: 13px 0 17px; color: var(--jade); font-size: 13px; }
+.dy-local, #liveDesk details { border-top: 1px solid var(--line); padding-top: 11px; }
+.dy-local .row { margin-bottom: 4px; }
+.dy-local strong { color: var(--ink); }
+#liveDesk .link { font-size: 13px; white-space: nowrap; }
+#liveDesk details { margin-top: 14px; }
+#liveDesk #dySignIn { margin-top: 6px; padding: 0; border: none; color: var(--jade); }
+#dySignIn p { color: var(--muted); }
+#liveDesk summary { cursor: pointer; font-weight: 650; }
+#liveDesk details p { margin: 8px 0; }
+
 @media (min-width: 901px) and (max-width: 1160px) {
   body { --board-height: min(clamp(590px, calc(100svh - 120px), 990px), calc((100vw - 575px) * 1.77778)); --board-width: calc(var(--board-height) * .5625); }
   .shell { width: calc(100% - 48px); max-width: calc(var(--board-width) + 610px); }
@@ -276,6 +321,10 @@ dialog::backdrop { background: #021f25aa; backdrop-filter: blur(4px); }
   .choices { gap: 5px; }
 }
 @media (max-width: 380px) {
+  .dy-head { padding: 10px; }
+  #liveDesk h3 { font-size: 16px; }
+  .dy-local .row { flex-wrap: wrap; gap: 4px; }
+  #dyCounts dd { font-size: 16px; }
   .mascot, #selectPlace svg:first-child, .rank-area { display: none; }
   #start { margin-left: auto; }
   .powers small { font-size: 9px; }

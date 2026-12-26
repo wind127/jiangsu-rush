@@ -18,6 +18,12 @@
 
 这些项目为设计参考，游戏逻辑与美术独立实现。可选的兼容插件和第三方资源见[接入说明](INTEGRATIONS.md)与[素材清单](ART.md)。
 
+## 抖音接入参考
+
+v1.1.0 参考 Tulip Live 的[本机 DyHub 订阅](https://github.com/wind127/tulip-live/commit/7b801ad9a8f89638f2bdb4dd637e6d9df4986285)和 [Windows 一体包](https://github.com/wind127/tulip-live/commit/5211ab5b926fbb345b80d7e1746fa087a59bc544)。主持人主动选择房间。比赛端独立实现选队、同一连击去重、跨局隔离和手机同场。
+
+便携版从 [ymstar/dyhub 固定版本](https://github.com/ymstar/dyhub/tree/441276b6cd11262092c1a31868566c8fa4c74a23)构建，用其消息解码、事件标准化与本机 WebSocket 分发能力，保留 MIT 声明。为单机办赛精简了浏览器和管理台，去掉发送消息、凭据导出和远程管理入口。[构建过程](RELEASE.md)与[能力限制](DYHUB.md)可单独核对。
+
 ## 江苏队名怎么定
 
 [江苏省政府《人口区划》](https://www.jiangsu.gov.cn/col/col88749/)于 2026-05-12 发布，截至 2025 年底有 13 个设区市、55 个市辖区、21 个县级市和 19 个县。[省民政厅 2026-07-02 发布的代码表](https://mzt.jiangsu.gov.cn/art/2026/7/2/art_78635_11723214.html)更新至 2026-06-30。从后者的地级、县级两列提取名称和代码，用前者交叉核对。功能区、街道、乡镇不独立参赛。

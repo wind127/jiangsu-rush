@@ -1,0 +1,25 @@
+{
+  "source": "DyHub EventBus + WsDispatcher",
+  "collector": "simulated",
+  "demoIsolated": true,
+  "roomsIsolated": true,
+  "viewerDataHidden": true,
+  "firstTwoRounds": {
+    "players": 2,
+    "accepted": 7,
+    "failed": 0,
+    "giftGroupsScored": 1
+  },
+  "burst": {
+    "teams": 95,
+    "accepted": 190,
+    "ignored": 190,
+    "failed": 0,
+    "joinToStreamMs": 132,
+    "likeToStreamMs": 203
+  },
+  "reconnected": true,
+  "replayFiltered": true,
+  "disconnected": true,
+  "upstreamStopped": true
+}

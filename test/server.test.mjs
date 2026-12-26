@@ -106,6 +106,8 @@ test('LAN host gets the viewer page only and does not get admin capabilities', a
   })
   assert.equal(await asViewer('/'), 302)
   assert.equal(await asViewer('/api/host'), 403)
+  assert.equal(await asViewer('/api/dyhub'), 403)
+  assert.equal(await asViewer('/api/dyhub', 'POST'), 403)
   assert.equal(await asViewer('/api/state'), 200)
   assert.equal(await asViewer('/api/control', 'POST'), 403)
   assert.equal(await asViewer('/api/input', 'POST'), 403)

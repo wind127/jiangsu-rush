@@ -4,6 +4,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 import { parseArgs } from 'node:util'
 import { Session } from './docs/lib/session.js'
 import { bridgeKey, records } from './lib/storage.mjs'
+import { createDyHub } from './lib/dyhub.mjs'
 import { assets, failure, headers, json, lanAddresses, limit, privateIP, readJSON, sameSecret } from './lib/http.mjs'
 
 const site = fileURLToPath(new URL('./docs', import.meta.url))
@@ -12,7 +13,7 @@ export const DEFAULT_PORT = 3210
 
 export async function startServer({
   port = DEFAULT_PORT, lan = false, token = '', dir = null, now = () => performance.now(),
-  addresses = lan ? lanAddresses() : [],
+  addresses = lan ? lanAddresses() : [], dyhubPort = 8757, bundled = false,
 } = {}) {
   if (!Number.isInteger(port) || port < 0 || port > 65535) throw new RangeError('端口不合法')
   if (token && !/^[A-Za-z0-9_-]{24,128}$/.test(token)) throw new Error('RUSH_TOKEN 需要 24–128 位字母、数字、下划线或短横线')
@@ -22,6 +23,28 @@ export async function startServer({
   let warning = ''
   const store = records(dir, message => { warning = message })
   const session = new Session({ now: Math.floor(now()), prefix, ...store })
+  // DyHub stamps receivedAt on this machine. Do not credit a buffered message
+  // from before a round began or from the pause preceding a resume.
+  let acceptFrom = Date.now()
+  function tick(t = now()) {
+    const before = session.race
+    session.tick(t)
+    if (before !== session.race) acceptFrom = Date.now()
+  }
+  const hub = createDyHub({
+    port: dyhubPort, dir, bundled,
+    dispatch(event, receivedAt) {
+      tick()
+      const race = session.race
+      if (race.demo || race.status !== 'running') {
+        return { error: 'not_live', message: '已收到互动。只有进行中的正式局计分。' }
+      }
+      if (Number.isFinite(receivedAt) && receivedAt < acceptFrom) {
+        return { error: 'not_live', message: '已跳过本轮开始或恢复前的互动。' }
+      }
+      return race.apply(event, event.actor, 'bridge')
+    },
+  })
   const streams = new Set()
   const allow = limit()
   let localHosts, phones, remoteHosts
@@ -43,7 +66,7 @@ export async function startServer({
         res.writeHead(302, { Location: '/play.html' })
         return res.end()
       }
-      if (!admin && ['/index.html', '/stage.html', '/api/host'].includes(route)) {
+      if (!admin && ['/index.html', '/stage.html', '/api/host', '/api/dyhub'].includes(route)) {
         return failure(res, 403, 'host_only', '请通过活动二维码加入')
       }
       const file = files.get(route === '/' ? '/index.html' : route)
@@ -51,9 +74,10 @@ export async function startServer({
         res.writeHead(200, { 'Content-Type': file.mime })
         return res.end(file.data)
       }
-      session.tick(now())
+      tick()
       const round = session.race.id
       if (route === '/health') return json(res, 200, { ok: true, round, demo: !!session.demo, status: session.race.status })
+      if (route === '/api/dyhub') return json(res, 200, hub.state())
       if (route === '/api/host') return json(res, 200, {
         round, phones, lan, bridge: !!token, warning, player: session.race.player('host'),
       })
@@ -87,11 +111,19 @@ export async function startServer({
     if (phone && (!lan || !sameSecret(h['x-room'], room))) return failure(res, 403, 'invite', '邀请已失效，请重新扫码')
     const data = await readJSON(req, res)
     if (!data) return
+    if (route === '/api/dyhub') {
+      const result = hub.command(data)
+      return json(res, result.ok ? 200 : result.error === 'busy' ? 409 : 400, result)
+    }
     // Re-check the clock after parsing. An event must arrive before the deadline.
-    session.tick(now())
+    tick()
     const race = session.race
     if (data.round !== race.id) return failure(res, 409, 'stale', '已换局，请再试一次')
-    if (route === '/api/control') return json(res, 200, session.command(data))
+    if (route === '/api/control') {
+      const result = session.command(data)
+      if (result.ok && ['start', 'resume'].includes(data.action)) acceptFrom = Date.now()
+      return json(res, 200, result)
+    }
     if (bridge) {
       if (typeof data.actor !== 'string' || !data.actor || data.actor.length > 100) {
         return failure(res, 400, 'bad_actor', '无效的参与者编号')
@@ -134,7 +166,7 @@ export async function startServer({
   let last = '', lastSent = -Infinity
   const interval = setInterval(() => {
     const t = now()
-    session.tick(t)
+    tick(t)
     if (!streams.size) return
     const r = session.race
     const frame = [r.id, r.status, r.time, r.count, session.repeat, session.finishedAt && session.repeat ? Math.floor(t / 250) : 0].join('/')
@@ -147,7 +179,9 @@ export async function startServer({
 
   return {
     url: 'http://' + authority('127.0.0.1'),
+    hubDown: hub.hubDown,
     async close() {
+      hub.stop()
       clearInterval(interval)
       for (const res of streams) res.end()
       await new Promise(resolve => {
@@ -164,12 +198,13 @@ async function main() {
     help: { type: 'boolean', short: 'h' },
   } })
   if (values.help) {
-    console.log('node server.mjs [--port 3210] [--lan] [--bridge]\n--lan  启用同网手机助力\n--bridge  启用本机直播事件接口')
+    console.log('node server.mjs [--port 3210] [--lan] [--bridge]\n--lan  启用同网手机助力\n--bridge  启用本机直播事件接口\n主持台可选连接本机 DyHub，默认端口 8757，可用 DYHUB_PORT 修改。')
     return
   }
   const port = Number(values.port ?? process.env.PORT ?? DEFAULT_PORT)
   const token = process.env.RUSH_TOKEN || (values.bridge ? bridgeKey(runtime, true) : '')
-  const app = await startServer({ port, lan: values.lan, token, dir: runtime })
+  const dyhubPort = Number(process.env.DYHUB_PORT || 8757)
+  const app = await startServer({ port, lan: values.lan, token, dir: runtime, dyhubPort })
   console.log('苏乡冲顶 · 已启动\n控制台  ' + app.url + '/\nOBS     ' + app.url + '/stage.html  (1080 × 1920)')
   if (values.lan) console.log('手机助力已开启，请在控制台查看同网二维码。仅在可信局域网中使用。')
   if (token) console.log('本机直播接入已开启，请在控制台开始正式局。')

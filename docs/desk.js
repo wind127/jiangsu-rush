@@ -4,6 +4,7 @@ import { timecode } from './lib/paint.js'
 import { places } from './lib/places.js'
 import { powers } from './lib/rules.js'
 import { icons, icon } from './lib/icons.js'
+import { setupLiveDesk } from './lib/dyhub.js'
 import { $, el, btn, chirp, choosePlace, cityStandings, drawRanks, powerButtons, powerImage } from './lib/widgets.js'
 
 icons()
@@ -108,7 +109,7 @@ function reset(s) {
   field.placeholder = s.scope === 'city' ? '输入 加苏州' : '输入 加昆山'
   field.value = s.demo ? '加昆山' : ''
   reply('发「' + (s.scope === 'city' ? '加苏州' : '加昆山') + '」选队，然后点道具助力。')
-  if (panel.open && !$('#fullRanks') && !$('.game-options') && !$('.instructions') && !$('.devices')) panel.close()
+  if (panel.open && !$('#fullRanks, .game-options, .instructions, .devices, #liveDesk')) panel.close()
 }
 
 function receive(s, old) {
@@ -119,6 +120,7 @@ function receive(s, old) {
   const paused = s.status === 'paused'
   const canStart = end || s.demo
   if (s.id !== old?.id || old?.status !== s.status) {
+    liveRace?.(s)
     $('#mode').textContent = end ? '已结算' : paused ? '已暂停' : s.demo ? '演示中' : localServer ? '比赛中' : '单机赛'
     $('#mode').classList.toggle('live', !s.demo && !end)
     $('#pause').hidden = end
@@ -322,18 +324,7 @@ function example(command) {
   return p
 }
 
-$('#bridge').onclick = async () => {
-  try {
-    const { bridge } = await hostData()
-    const link = el('a', 'link wide', '查看 B 站插件和事件接入指南')
-    link.href = source + '/blob/main/guide/INTEGRATIONS.md'
-    link.rel = 'noopener'
-    link.target = '_blank'
-    show('直播接入', el('p', '', bridge ? '本机事件接口已开启。只有正式局接收直播事件。' : '先在终端停止服务，再用以下命令启动本机事件接口。'),
-      example(bridge ? 'POST /api/events' : 'node server.mjs --bridge'),
-      el('p', 'sub', 'B 站可通过 blivechat 插件转发。其他平台需要有权限的事件源，复制 OBS 地址只会输出画面。'), link)
-  } catch (e) { toast(e.message) }
-}
+const liveRace = localServer ? setupLiveDesk({ show, hostData, source }) : null
 
 $('#mobile').onclick = async () => {
   try {

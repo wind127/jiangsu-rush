@@ -1,0 +1,197 @@
+{
+  "version": 1,
+  "environment": {
+    "platform": "win32",
+    "arch": "x64",
+    "node": "v22.17.1",
+    "cpus": 12
+  },
+  "rows": [
+    {
+      "name": "地名命中",
+      "value": "786/786",
+      "goal": "100%",
+      "pass": true
+    },
+    {
+      "name": "非指令或歧义误入队",
+      "value": "0/581",
+      "goal": "0",
+      "pass": true
+    },
+    {
+      "name": "计分、排名和接受结果与独立模型不符",
+      "value": "0/198870",
+      "goal": "0",
+      "pass": true
+    },
+    {
+      "name": "重复事件未被拦截",
+      "value": "0/12495",
+      "goal": "0",
+      "pass": true
+    },
+    {
+      "name": "截止时刻拒绝计分",
+      "value": "100/100",
+      "goal": "100%",
+      "pass": true
+    },
+    {
+      "name": "前三缺失或名次倒置的布局",
+      "value": "0/4741",
+      "goal": "0",
+      "pass": true
+    },
+    {
+      "name": "跑出赛道的布局",
+      "value": "0/4741",
+      "goal": "0",
+      "pass": true
+    },
+    {
+      "name": "旗帜越界",
+      "value": "0/52096",
+      "goal": "0",
+      "pass": true
+    },
+    {
+      "name": "互相遮挡的旗帜",
+      "value": "0/52096",
+      "goal": "0",
+      "pass": true
+    },
+    {
+      "name": "静态满员轮播覆盖",
+      "value": "95/95",
+      "goal": "100%",
+      "pass": true
+    },
+    {
+      "name": "刚助力的队伍未入镜",
+      "value": "0/1095",
+      "goal": "0",
+      "pass": true
+    },
+    {
+      "name": "运动采样中角色面部框相交",
+      "value": "0/18000",
+      "goal": "0",
+      "pass": true
+    },
+    {
+      "name": "运动采样中旗帜盖住面部框",
+      "value": "0/18000",
+      "goal": "0",
+      "pass": true
+    },
+    {
+      "name": "运动采样中旗帜相交",
+      "value": "0/18000",
+      "goal": "0",
+      "pass": true
+    },
+    {
+      "name": "连胜、冲刺提示区域遮挡旗帜",
+      "value": "0/18000",
+      "goal": "0",
+      "pass": true
+    },
+    {
+      "name": "满员反超时跑出赛道",
+      "value": "0/30000",
+      "goal": "0",
+      "pass": true
+    },
+    {
+      "name": "满员反超时角色面部或旗帜越界",
+      "value": "0/30000",
+      "goal": "0",
+      "pass": true
+    },
+    {
+      "name": "满员反超时角色面部框相交",
+      "value": "0/30000",
+      "goal": "0",
+      "pass": true
+    },
+    {
+      "name": "满员反超时旗帜盖住面部框",
+      "value": "0/30000",
+      "goal": "0",
+      "pass": true
+    },
+    {
+      "name": "满员反超时旗帜相交",
+      "value": "0/30000",
+      "goal": "0",
+      "pass": true
+    },
+    {
+      "name": "满员反超时缺少在场队旗或前三名",
+      "value": "0/30000",
+      "goal": "0",
+      "pass": true
+    },
+    {
+      "name": "满员反超时最近一次有效助力未入镜",
+      "value": "0/29572",
+      "goal": "0",
+      "pass": true
+    },
+    {
+      "name": "95 队计分含快照，中位事件/秒",
+      "value": 119837,
+      "goal": "≥ 2000",
+      "pass": true
+    },
+    {
+      "name": "本机 HTTP 8 并发，成功并入账",
+      "value": "400/400",
+      "goal": "400 且 95 队",
+      "pass": true
+    },
+    {
+      "name": "本机 HTTP 往返 p95 毫秒",
+      "value": 14.69,
+      "goal": "≤ 250",
+      "pass": true
+    }
+  ],
+  "metrics": {
+    "simulatedActions": 60000,
+    "layoutFrames": 4741,
+    "labels": 52096,
+    "motionFrames": 18000,
+    "crowd": {
+      "seed": 3210,
+      "frames": 30000,
+      "flags": 330000,
+      "attempted": 123000,
+      "capacityRejects": 6499,
+      "freshFrames": 29572,
+      "errors": {
+        "outsideTrack": 0,
+        "outsideStage": 0,
+        "faceOverlap": 0,
+        "flagOnFace": 0,
+        "flagOverlap": 0,
+        "missing": 0,
+        "latest": 0
+      }
+    },
+    "eventsPerSecond": [
+      118631,
+      125381,
+      125931,
+      114947,
+      119837
+    ],
+    "localHttpMs": {
+      "p50": 7.96,
+      "p95": 14.69,
+      "p99": 37.1
+    }
+  },
+  "pass": true
+}

@@ -1,0 +1,38 @@
+body { --space: 18px; }
+.phone { width: min(94vw, 510px); margin: 0 auto 24px; }
+.phone .nav { height: 66px; gap: 12px; font-size: 13px; }
+.phone h1 { font-size: 29px; }
+#modeText { color: #ffde9d; }
+#watch { margin-left: auto; padding: 0 6px; white-space: nowrap; width: auto; }
+.phone-paper { background: var(--cream); border-radius: 18px; overflow: hidden; box-shadow: 0 10px 36px #012c3699; }
+#problem { padding: 30px 22px; line-height: 1.8; }
+.phone .round { padding: 15px var(--space); }
+.phone #summary { font-size: 14px; margin-bottom: 6px; }
+.phone .mascot { height: 100%; width: auto; display: block; }
+.phone #clock { font-size: 42px; }
+.viewer { margin: 18px var(--space) 14px; }
+#myTeam { color: var(--ink); font-size: 18px; }
+#change { font-size: 14px; padding: 8px 0 8px 10px; }
+#pick input { width: 100%; font-size: 16px; background: white; border: 1px solid #afcdbf; border-radius: 9px; padding: 10px; margin: 8px 0; }
+#pick .picker { max-height: 40dvh; }
+#pick .picker h3 { margin: 8px 0 6px; }
+#pick .picker button { padding: 9px 12px; font-size: 15px; }
+#powerButtons { grid-template-columns: repeat(5, minmax(0,1fr)); }
+#cheer { font-size: 18px; margin: 12px auto; min-height: 55px; }
+.energy { display: flex; gap: 10px; align-items: center; margin-top: 12px; font-size: 14px; color: #975416; }
+#charge { display: flex; gap: 6px; flex: 1; }
+#charge i { height: 12px; border-radius: 6px; flex: 1; background: #e7e1d2; }
+#charge i.filled { background: linear-gradient(#f8be3d,#ec891f); }
+#hint { margin: 12px 0 0; }
+#reply:empty { display: none; }
+.phone-rank { border-top: 1px solid var(--line); padding: 14px var(--space) 12px; }
+.phone-rank h2 { font-size: 16px; margin-bottom: 10px; }
+#teams { max-height: 300px; }
+#watchPanel { background: #0a373a; width: min(94vw, 50dvh); max-height: 94dvh; border-radius: 12px; }
+#watchPanel .stage { height: auto; }
+#dismiss { position: absolute; right: 6px; top: 6px; background: #0b4142da; color: white; }
+@media (max-width: 365px) {
+  .phone .mascot { width: 39%; height: auto; }
+  #modeText { display: none; }
+  #myTeam { font-size: 16px; }
+}

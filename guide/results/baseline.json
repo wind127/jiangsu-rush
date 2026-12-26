@@ -1,0 +1,107 @@
+{
+  "version": 1,
+  "environment": {
+    "platform": "win32",
+    "arch": "x64",
+    "node": "v22.17.1",
+    "cpus": 12
+  },
+  "rows": [
+    {
+      "name": "地名命中",
+      "value": "786/786",
+      "goal": "100%",
+      "pass": true
+    },
+    {
+      "name": "非指令或歧义误入队",
+      "value": "0/581",
+      "goal": "0",
+      "pass": true
+    },
+    {
+      "name": "计分、排名和接受结果与独立模型不符",
+      "value": "0/198870",
+      "goal": "0",
+      "pass": true
+    },
+    {
+      "name": "重复事件未被拦截",
+      "value": "0/12495",
+      "goal": "0",
+      "pass": true
+    },
+    {
+      "name": "截止时刻拒绝计分",
+      "value": "100/100",
+      "goal": "100%",
+      "pass": true
+    },
+    {
+      "name": "前三缺失或名次倒置的布局",
+      "value": "0/4741",
+      "goal": "0",
+      "pass": true
+    },
+    {
+      "name": "旗帜越界",
+      "value": "0/52096",
+      "goal": "0",
+      "pass": true
+    },
+    {
+      "name": "互相遮挡的旗帜",
+      "value": "1/52096",
+      "goal": "0",
+      "pass": false
+    },
+    {
+      "name": "静态满员轮播覆盖",
+      "value": "95/95",
+      "goal": "100%",
+      "pass": true
+    },
+    {
+      "name": "刚助力的队伍未入镜",
+      "value": "0/1095",
+      "goal": "0",
+      "pass": true
+    },
+    {
+      "name": "95 队计分含快照，中位事件/秒",
+      "value": 95901,
+      "goal": "≥ 2000",
+      "pass": true
+    },
+    {
+      "name": "本机 HTTP 8 并发，成功并入账",
+      "value": "400/400",
+      "goal": "400 且 95 队",
+      "pass": true
+    },
+    {
+      "name": "本机 HTTP 往返 p95 毫秒",
+      "value": 19.2,
+      "goal": "≤ 250",
+      "pass": true
+    }
+  ],
+  "metrics": {
+    "simulatedActions": 60000,
+    "layoutFrames": 4741,
+    "labels": 52096,
+    "eventsPerSecond": [
+      95901,
+      96140,
+      88919,
+      93640,
+      96093
+    ],
+    "localHttpMs": {
+      "p50": 13.32,
+      "p95": 19.2,
+      "p99": 45.29
+    }
+  },
+  "pass": false
+}

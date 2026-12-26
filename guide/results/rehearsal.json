@@ -1,0 +1,14 @@
+{
+  "adapters": [
+    "blivechat + WebSocket",
+    "OPEN_LIVE_DATA + stdin"
+  ],
+  "elapsedMs": 30084,
+  "gameMs": 30000,
+  "teams": 95,
+  "actions": 97,
+  "streak": 3,
+  "heartbeat": true,
+  "duplicateFiltered": true,
+  "afterDeadlineLocked": true
+}

@@ -1,0 +1,14 @@
+node_modules/
+.runtime/
+*.log
+*.local
+.env*
+!.env.example
+test-results/
+playwright-report/
+coverage/
+dist/
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak

@@ -24,7 +24,7 @@ The game UI and chat commands are in Chinese. **[Try the demo](https://wind127.g
 
 **Windows x64** — [Download the ZIP](https://github.com/wind127/jiangsu-rush/releases/latest/download/JiangsuRush-Windows-x64.zip), extract it in full and double-click `启动.cmd`. Open the [host desk](http://127.0.0.1:3210/). For a Wi-Fi event, launch `手机同场.cmd` instead and click 手机助力 to show the QR code. [Release notes and checksums](https://github.com/wind127/jiangsu-rush/releases/latest)
 
-**Douyin on Windows** — Launch `直播联动.cmd` instead. Enter the number of a room you own or have permission to use, click 连接直播间 and start a scored round with 正式开赛. Double-click `停止联动.cmd` to exit both services. The bundled third-party DyHub reader needs Chrome or Edge. It has been tested with synthetic messages only. Rehearse with your own account before going live. [Setup and screenshots](guide/DYHUB.md)
+**Douyin on Windows** — Keep the extracted folder in a permanent location. Run **`创建桌面快捷方式.cmd`** once. Double-click **苏乡冲顶** on the desktop to open the room field, or launch `直播联动.cmd` directly. Enter the number of a room you own or have permission to use, press Enter and start a scored round with 正式开赛. Run `停止联动.cmd` to exit both services. The bundled third-party DyHub reader needs Chrome or Edge. It has been tested with synthetic messages only. Rehearse with your own account before going live. [Setup and screenshots](guide/DYHUB.md)
 
 **One-line deployment prompt** for an AI assistant with terminal access
 
@@ -35,7 +35,7 @@ Run https://github.com/wind127/jiangsu-rush locally, check /health and give me t
 **Windows streaming prompt**
 
 ```text
-Verify and run the latest Windows live bundle from https://github.com/wind127/jiangsu-rush. Return the host, OBS and DyHub URLs without signing in or joining a room.
+Verify and extract the latest Windows bundle from https://github.com/wind127/jiangsu-rush. Create a desktop shortcut, start the host and DyHub, and return the host URL without signing in or joining a room.
 ```
 
 **From source** — Git and Node.js 22.13+ are enough to host a race. The core game requires no package installation or database.

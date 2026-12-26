@@ -2,8 +2,8 @@
 // send real messages. Occupied ports are created by this test itself.
 import assert from 'node:assert/strict'
 import { once } from 'node:events'
-import { spawn } from 'node:child_process'
-import { existsSync, readFileSync } from 'node:fs'
+import { execFileSync, spawn } from 'node:child_process'
+import { existsSync, readFileSync, statSync } from 'node:fs'
 import { createServer } from 'node:net'
 import { join, resolve } from 'node:path'
 import { setTimeout as delay } from 'node:timers/promises'
@@ -12,7 +12,8 @@ import { chromium } from 'playwright'
 assert.equal(process.platform, 'win32', 'This check needs Windows x64')
 assert.ok(process.argv[2], 'Pass a freshly extracted JiangsuRush directory')
 const root = resolve(process.argv[2])
-for (const file of ['runtime/node.exe', '直播联动.cmd', '停止联动.cmd', 'vendor/dyhub/manifest.json']) {
+for (const file of ['runtime/node.exe', '直播联动.cmd', '停止联动.cmd', 'vendor/dyhub/manifest.json',
+  '创建桌面快捷方式.cmd', 'JiangsuRush.ico', 'live.mjs']) {
   assert.ok(existsSync(join(root, file)), file)
 }
 const data = join(root, '.runtime/live')
@@ -20,9 +21,10 @@ assert.ok(!existsSync(data), 'Use a new extraction to keep existing games and ac
 const resolveState = () => {
   try { return JSON.parse(readFileSync(join(data, 'launcher.json'), 'utf8')) } catch { return {} }
 }
+const powershell = join(process.env.SystemRoot, 'System32/WindowsPowerShell/v1.0')
 const env = {
   ...process.env, RUSH_NO_OPEN: '1',
-  PATH: [join(process.env.SystemRoot, 'System32'), process.env.SystemRoot].join(';'),
+  PATH: [join(process.env.SystemRoot, 'System32'), process.env.SystemRoot, powershell].join(';'),
 }
 const host = '127.0.0.1'
 const local = n => 'http://' + host + ':' + n
@@ -35,13 +37,40 @@ for (const key of ['PORT', 'DYHUB_PORT']) {
   env[key] = String(s.address().port)
 }
 
-function run(name) {
-  return spawn(process.env.ComSpec, ['/d', '/c', name], { env, cwd: root, windowsHide: true, stdio: 'ignore' })
+function run(name, ...args) {
+  return spawn(process.env.ComSpec, ['/d', '/c', name, ...args], { env, cwd: root, windowsHide: true, stdio: 'ignore' })
 }
 async function done(child) {
   if (child.exitCode !== null) return assert.equal(child.exitCode, 0)
   const [code] = await once(child, 'exit', { signal: AbortSignal.timeout(20000) })
   assert.equal(code, 0)
+}
+async function checkShortcut() {
+  // Never write to the real desktop or ask Explorer to open a shortcut.
+  const path = join(root, '苏乡冲顶.lnk')
+  assert.ok(!existsSync(path), 'Expected a fresh extraction without a shortcut')
+  await done(run('创建桌面快捷方式.cmd', '--here'))
+  const original = readFileSync(path)
+  const stamp = statSync(path, { bigint: true }).mtimeNs
+  await done(run('创建桌面快捷方式.cmd', '--here'))
+  assert.deepEqual(readFileSync(path), original)
+  assert.equal(statSync(path, { bigint: true }).mtimeNs, stamp, 'Shortcut was rewritten')
+  const script = `
+    $ErrorActionPreference = 'Stop'
+    [Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false)
+    $link = (New-Object -ComObject WScript.Shell).CreateShortcut($env:RUSH_TEST_LINK)
+    $link | Select-Object TargetPath,Arguments,WorkingDirectory,IconLocation,WindowStyle | ConvertTo-Json -Compress
+  `
+  const link = JSON.parse(execFileSync(join(powershell, 'powershell.exe'),
+    ['-NoLogo', '-NoProfile', '-NonInteractive', '-Command', script], {
+      cwd: root, env: { ...env, RUSH_TEST_LINK: path }, windowsHide: true, encoding: 'utf8', timeout: 20000,
+    }))
+  assert.equal(link.TargetPath.toLowerCase(), join(root, 'runtime/node.exe').toLowerCase())
+  assert.equal(link.WorkingDirectory.toLowerCase(), root.toLowerCase())
+  assert.equal(link.Arguments, '"' + join(root, 'live.mjs') + '" --open')
+  assert.equal(link.IconLocation.replace(/,\s*0$/, ',0').toLowerCase(), join(root, 'JiangsuRush.ico,0').toLowerCase())
+  assert.equal(link.WindowStyle, 7)
+  return link
 }
 const check = (url, options = {}) => fetch(url, { ...options, signal: AbortSignal.timeout(4000), redirect: 'error' })
 async function json(url) {
@@ -51,6 +80,7 @@ async function json(url) {
 }
 let browser, instance, state
 try {
+  const link = await checkShortcut()
   instance = run('直播联动.cmd')
   const until = performance.now() + 65000
   do {
@@ -76,6 +106,12 @@ try {
   assert.equal((await check(hub + '/api/stats', { headers: { Origin: 'https://example.org' } })).status, 403)
   assert.equal((await check(hub + '/api/webhooks')).status, 404)
   await done(run('直播联动.cmd'))
+  assert.equal(resolveState().id, state.id)
+  // Replay only the verified command line. RUSH_NO_OPEN suppresses the browser.
+  const [, entry, flag] = /^"([^"]+)" (--open)$/.exec(link.Arguments)
+  await done(spawn(link.TargetPath, [entry, flag], {
+    cwd: link.WorkingDirectory, env, windowsHide: true, stdio: 'ignore',
+  }))
   assert.equal(resolveState().id, state.id)
   browser = await chromium.launch({ headless: true })
   const context = await browser.newContext({ locale: 'zh-CN' })
@@ -105,7 +141,7 @@ try {
   for (const url of [desk + '/health', hub + '/api/stats']) await assert.rejects(check(url))
   assert.ok(occupied.every(server => server.listening))
   console.log(JSON.stringify({ portable: true, noGlobalNode: true, originalPortsPreserved: true,
-    duplicateLaunchReused: true, desk: true, stage: true, dashboard: true,
+    shortcutVerified: true, shortcutUnchanged: true, duplicateLaunchReused: true, desk: true, stage: true, dashboard: true,
     activeRooms: 0, externalRequests: 0, bothStopped: true }, null, 2))
 } finally {
   await browser?.close()

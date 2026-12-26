@@ -9,6 +9,7 @@ playwright-report/
 coverage/
 dist/
 /vendor/dyhub/
+*.lnk
 .DS_Store
 Thumbs.db
 *.tmp

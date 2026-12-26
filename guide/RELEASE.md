@@ -22,4 +22,6 @@ npm run test:dyhub
 2. 运行 `python scripts/package-windows.py node-v24.24.0-win-x64.zip dist/JiangsuRush-Windows-x64.zip`。打包脚本要求 Python 3.10+ 和 Git，不联网，只读取 Git 索引中的应用文件、官方运行时和上一步的固定清单。校验下载包、可执行文件、清单与每份组件文件的 SHA-256。保留组件许可与修改说明。目标文件已存在时会停止。
 3. 在新目录解压，检查 `runtime/node.exe` 的 Authenticode 签名，启动后访问 `/health` 和 `/stage.html`。先用 `npx playwright install --only-shell chromium` 准备无头浏览器，再从源码目录执行 `npm run test:live-package -- "解压路径/JiangsuRush"`。用未启动过的副本，验证端口避让、重复启动、控制台、空房间列表和两个服务退出。另验单机及同场脚本，检查压缩包清单、文档、图像、可见提交记录和校验和。
 
+快捷方式由 `创建桌面快捷方式.cmd` 在用户电脑上使用 Windows PowerShell 创建。测试传入 `--here` 将文件限制在测试目录，读回目标、启动参数、工作目录、图标和最小化设置，验证重复操作不会改写快捷方式。发布包不含任何本机 `.lnk` 文件。`JiangsuRush.ico` 来自站点的 `docs/assets/mark.svg`，更换站点图标时可用 `node scripts/windows-icon.mjs` 重新生成。
+
 项目脚本没有单独的代码签名。只有包内原封不动的 `node.exe` 使用上游数字签名。发布的 SHA256SUMS 对应上传的压缩包和演示视频，GitHub 自动生成的源代码归档不在其中。

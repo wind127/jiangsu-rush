@@ -11,7 +11,10 @@ ROOT = Path(__file__).resolve().parents[1]
 NODE = "node-v24.24.0-win-x64"
 ZIP_SHA256 = "97cde0e6f2bfc44422cdb37ea507ca06f257b8bd70852ee532d44684e46561fc"
 EXE_SHA256 = "48d1892809ac34d21aed7b21b3fbf6d6a4273b34a6637215e02f2d8fcefcb38e"
-PUBLIC = {"LICENSE", "server.mjs", "live.mjs", "启动.cmd", "手机同场.cmd", "直播联动.cmd", "停止联动.cmd", "Windows-使用说明.txt"}
+PUBLIC = {
+    "LICENSE", "server.mjs", "live.mjs", "启动.cmd", "手机同场.cmd", "直播联动.cmd",
+    "停止联动.cmd", "创建桌面快捷方式.cmd", "JiangsuRush.ico", "Windows-使用说明.txt",
+}
 DYHUB_REF = "441276b6cd11262092c1a31868566c8fa4c74a23"
 DYHUB_MANIFEST = "d01ce1d64eac9c8c5fa486979f5adf53b978739c159e9d179815df08b6843489"
 

@@ -6,13 +6,17 @@
 
 ## 开一局 30 秒的彩排
 
-1. 完整解压，确认已安装 Chrome 或 Edge。双击 **`直播联动.cmd`**。启动时不登录、不进房。端口空闲时打开[主持台](http://127.0.0.1:3210/?live)，冲突时以启动窗口的地址为准。
-2. 在「直播接入」填房间号，或粘贴地址栏中以 `https://live.douyin.com/` 开头的完整网址。点「连接直播间」。只取房间号，不解析分享口令或短链。
+1. 完整解压，确认已安装 Chrome 或 Edge。双击 `创建桌面快捷方式.cmd`，再双击桌面上的 **苏乡冲顶**。也可以直接双击 **`直播联动.cmd`**。启动时不登录、不进房。程序会自动打开[主持台](http://127.0.0.1:3210/?live)，遇到冲突会换用空闲端口。
+2. 在「直播接入」填房间号，或粘贴地址栏中以 `https://live.douyin.com/` 开头的完整网址。按回车或点「连接直播间」。只取房间号，不解析分享口令或短链。
 3. 看到「已订阅」后，关掉面板，点「正式开赛」，选区县赛、30 秒。请观众发 **`加昆山`**，等一秒再发 **`加油`**。演示局只验收消息，不计入正式成绩。
 4. 在「直播接入」查看「接收中」和计数，观众应能在赛道上看到昆山队旗。再请另一人发 `加江宁`。结算后重新选队，房间订阅可沿用。
 5. 主持台点「复制 OBS 地址」，在同机 OBS 新增浏览器源，宽 1080、高 1920。只直播赛场页，避免展示主持台、登录页、邀请码或控制台。
 
 ![联动版主持台，示例网址、连接按钮和 DyHub 控制台入口](../media/live-connect.png)
+
+## 快捷方式和更新
+
+桌面图标会启动解压目录内的程序。重复双击会打开同一实例。终端默认最小化，关掉浏览器标签页后仍可从桌面重新打开。快捷方式指向本机文件，不能随 ZIP 分发。要更换解压目录，请先停服、为旧快捷方式改名，再在新目录内创建快捷方式。新目录使用独立的战绩和浏览器配置，旧目录不会被覆盖。
 
 ## 何时需要登录
 
@@ -66,7 +70,7 @@ npm run live
 
 ## English
 
-Extract the [Windows ZIP](https://github.com/wind127/jiangsu-rush/releases/latest/download/JiangsuRush-Windows-x64.zip) and run **`直播联动.cmd`**. Install Chrome or Edge first. The bundled third-party DyHub reader starts locally and stays idle until you ask it to connect. Use only rooms you own or are authorized to access. The reader depends on the Douyin website and has only been tested with synthetic traffic.
+Extract the [Windows ZIP](https://github.com/wind127/jiangsu-rush/releases/latest/download/JiangsuRush-Windows-x64.zip) to a permanent folder. Run **`创建桌面快捷方式.cmd`** once, then double-click **苏乡冲顶** on your desktop. You can also run **`直播联动.cmd`** directly. Install Chrome or Edge first. The bundled third-party DyHub reader starts locally and stays idle until you ask it to connect. Use only rooms you own or are authorized to access. The reader depends on the Douyin website and has only been tested with synthetic traffic.
 
 1. In 直播接入, enter the room ID or the full HTTPS URL from the address bar and click 连接直播间. If sign-in is necessary, stop receiving and stop collection in DyHub first. Open the dedicated sign-in window from DyHub 控制台, sign in on Douyin, close the window, then reconnect.
 2. Start a scored county round with 正式开赛. Ask a viewer to send `加昆山` and then `加油` a second later. Check the score and the OBS stage. Each like event adds 30 m. A new follow adds 200 m once per player per round. A gift combo can trigger at most one action within the deduplication window. Do not use this for financial settlement.

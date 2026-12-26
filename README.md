@@ -22,7 +22,9 @@
 
 **想先玩一下？** [打开网页](https://wind127.github.io/jiangsu-rush/)，点「发送」加入昆山，再点「金龙」。点「单机开赛」可从零开一局。在线版在当前标签页运行，多人同场和直播接入请用本机版。
 
-**Windows x64 办赛**　[下载 ZIP](https://github.com/wind127/jiangsu-rush/releases/latest/download/JiangsuRush-Windows-x64.zip)，[核对校验和](https://github.com/wind127/jiangsu-rush/releases/latest)，完整解压。选一种方式启动即可。
+**Windows x64 免安装版**　[下载 ZIP](https://github.com/wind127/jiangsu-rush/releases/latest/download/JiangsuRush-Windows-x64.zip)，[核对校验和](https://github.com/wind127/jiangsu-rush/releases/latest)，完整解压到一个固定目录。双击 **`创建桌面快捷方式.cmd`**，以后双击桌面上的 **苏乡冲顶**，在自动打开的主持台输入抖音房间号并按回车。等到「已订阅」后点「正式开赛」。
+
+也可以直接从解压目录启动。选一种方式即可。
 
 | 双击 | 接下来做什么 |
 | --- | --- |
@@ -41,7 +43,7 @@
 **Windows 直播联动 Prompt**
 
 ```text
-校验并启动 https://github.com/wind127/jiangsu-rush 最新 Windows 联动包，返回主持台、OBS 和 DyHub 地址，不登录、不进房。
+校验并解压 https://github.com/wind127/jiangsu-rush 最新 Windows 包，创建桌面快捷方式，启动联动并返回主持台地址，不登录、不进房。
 ```
 
 **从源码启动**　需要 Git 和 Node.js 22.13 或更高版本。核心玩法无需安装依赖、数据库或平台账号。

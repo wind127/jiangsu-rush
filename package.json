@@ -1,6 +1,6 @@
 {
   "name": "jiangsu-rush",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "苏乡冲顶 · A chat-powered hometown race for Jiangsu, with an OBS stage and phone controls",
   "type": "module",
   "private": true,

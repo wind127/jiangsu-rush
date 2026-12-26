@@ -113,10 +113,15 @@ async function journey() {
   const sound = await host.evaluate(() => typeof (globalThis.AudioContext ?? globalThis.webkitAudioContext) === 'function')
   if (sound) {
     await host.click('#sound')
-    await host.locator('#sound[aria-pressed=true]').waitFor()
-    await host.click('#sound')
-    await host.locator('#sound[aria-pressed=false]').waitFor()
-    check('可开启与关闭合成音效', await host.isEnabled('#sound'))
+    await host.locator('#sound[aria-pressed=true], #toast:not([hidden])').first().waitFor({ timeout: 6500 })
+    if (await host.getAttribute('#sound', 'aria-pressed') === 'true') {
+      await host.click('#sound')
+      await host.locator('#sound[aria-pressed=false]').waitFor()
+      check('可开启与关闭合成音效', await host.isEnabled('#sound'))
+    } else {
+      check('无可用音频输出时给出提示并允许重试', (await host.innerText('#toast')).includes('无法开启音效') &&
+        await host.isEnabled('#sound') && await host.isEnabled('#send'))
+    }
   } else {
     check('无 Web Audio 接口时隐藏音效开关', await host.isHidden('#sound'))
   }

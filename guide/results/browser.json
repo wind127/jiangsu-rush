@@ -3,8 +3,8 @@
   "browser": "161.0.8219.4",
   "passed": 43,
   "timings": {
-    "firstFrameMs": 805,
-    "phoneToStageMs": 336
+    "firstFrameMs": 992,
+    "phoneToStageMs": 326
   },
   "checks": [
     "主持台 · 1080×1920 且画布有深浅色与细节",

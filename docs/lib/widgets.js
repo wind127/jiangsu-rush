@@ -102,8 +102,7 @@ export function drawRanks(list, teams, onPick, field = teams) {
   })
 }
 
-export function chirp() {
-  const AudioEngine = globalThis.AudioContext ?? globalThis.webkitAudioContext
+export function chirp(AudioEngine = globalThis.AudioContext ?? globalThis.webkitAudioContext, timeoutMs = 2500) {
   let audio
   return {
     available: typeof AudioEngine === 'function',
@@ -113,19 +112,30 @@ export function chirp() {
         this.enabled = false
         return false
       }
+      let timer
       try {
         audio ??= new AudioEngine()
-        await audio.resume()
+        // Some browsers expose Web Audio without a working output device.
+        // Keep the control usable even if resume() never settles.
+        await Promise.race([
+          audio.resume(),
+          new Promise((_, reject) => { timer = setTimeout(() => reject(new Error('Audio timeout')), timeoutMs) }),
+        ])
+        if (audio.state !== 'running') throw new Error('Audio unavailable')
         this.enabled = true
         this.play('ready')
       } catch {
         this.enabled = false
+        try { audio?.close()?.catch(() => {}) } catch { /* device already detached */ }
+        audio = null
         return null
+      } finally {
+        clearTimeout(timer)
       }
       return this.enabled
     },
     play(kind) {
-      if (!this.enabled || !audio || document.hidden) return
+      if (!this.enabled || !audio || globalThis.document?.hidden) return
       const melody = kind === 'end' ? [392, 523.25, 659.25, 783.99, 1046.5] :
         kind === 'boost' ? [659.25, 880, 987.77] : [523.25, 783.99]
       melody.forEach((hz, i) => {

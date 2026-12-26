@@ -289,7 +289,7 @@ $('#sound').onclick = async () => {
   $('#sound').disabled = true
   const enabled = await sound.toggle()
   $('#sound').disabled = false
-  if (enabled === null) return toast('浏览器无法播放音效，请检查声音权限。比赛可继续。')
+  if (enabled === null) return toast('无法开启音效，请检查音频设备和浏览器权限。比赛可继续。')
   $('#sound').innerHTML = icon(enabled ? 'speaker' : 'mute') + '<span>' + (enabled ? '音效开' : '音效关') + '</span>'
   $('#sound').setAttribute('aria-label', enabled ? '关闭音效' : '开启音效')
   $('#sound').setAttribute('aria-pressed', String(enabled))

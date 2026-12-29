@@ -2,7 +2,7 @@
 
 [English](README.md) · **简体中文** · **[立即试玩](https://wind127.github.io/jiangsu-rush/)** · [15 秒竖屏实录](https://github.com/wind127/jiangsu-rush/releases/latest/download/JiangsuRush-demo.mp4) · [快速开始](#快速开始) · [Windows 便携版](#windows-便携版与抖音联动)
 
-**弹幕刷满地名，谁来分队记分？** 观众发一句 `加昆山`，一只小猫就举着昆山的队旗跑上云栈道。主播和同乡会主持人只管解说，江苏 13 市或 95 个区县的组队、计分、排榜都交给游戏。
+**直播间弹幕刷满地名，谁来分队记分？** 观众发一句 `加昆山` 或用手机扫码参赛，小猫就会举着家乡的队旗出发。这场弹幕竞速赛按江苏 13 市或 95 个区县自动分队、计分和排榜，主持人只管解说。
 
 [![主持台的弹幕框里填着“加昆山”，昆山在江宁和广陵前面领跑。点击查看比赛动画。](media/studio.webp)](media/banner.webp)
 

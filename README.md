@@ -2,7 +2,7 @@
 
 **English** · [简体中文](README.zh-CN.md) · **[Race now](https://wind127.github.io/jiangsu-rush/)** · [15-second gameplay](https://github.com/wind127/jiangsu-rush/releases/latest/download/JiangsuRush-demo.mp4) · [Quick start](#quick-start) · [Windows x64](#windows-and-douyin)
 
-**Type `加昆山` and a cat carrying Kunshan’s flag joins the race.** Streamers and reunion hosts can turn a flood of hometown names into a live leaderboard for 13 cities or 95 county-level teams in Jiangsu. The game handles team assignments and scoring while you call the race.
+**Type `加昆山` and a cat carrying Kunshan’s flag joins the race.** In this livestream racing game, viewers pick their hometown by chat or phone. The game sorts them into 13 city teams or 95 county-level teams in Jiangsu and keeps score while the host calls the race.
 
 [![The host desk with 加昆山 in the chat box and Kunshan leading Jiangning and Guangling. Click for the race animation.](media/studio.webp)](media/banner-en.webp)
 

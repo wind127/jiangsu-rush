@@ -4,17 +4,17 @@
 
 **Type `加昆山` and a cat carrying Kunshan’s flag joins the race.** Streamers and reunion hosts can turn a flood of hometown names into a live leaderboard for 13 cities or 95 county-level teams in Jiangsu. The game handles team assignments and scoring while you call the race.
 
-[![Jiangsu Rush in motion. Kunshan, Jiangning and Guangling race along a winding boardwalk. Click to play.](media/banner-en.webp)](https://wind127.github.io/jiangsu-rush/)
+[![The host desk with 加昆山 in the chat box and Kunshan leading Jiangning and Guangling. Click for the race animation.](media/studio.webp)](media/banner-en.webp)
 
 ## Quick start
 
 **One-line setup prompt** for a local AI assistant
 
 ```text
-Run https://github.com/wind127/jiangsu-rush locally, verify /health and return the host and OBS URLs.
+Run https://github.com/wind127/jiangsu-rush locally in solo mode, verify that /health returns "ok":true and both the host desk and OBS stage load, then return their URLs without connecting to a live room.
 ```
 
-[Try the browser demo](https://wind127.github.io/jiangsu-rush/). Click **发送** (Send) to join Kunshan, then **金龙** (Dragon) for a boost. The interface and chat commands are in Chinese. This demo runs in one tab.
+[Try the browser demo](https://wind127.github.io/jiangsu-rush/). Click **发送** (Send) to join Kunshan, then **金龙** (Dragon) for a boost. The interface and chat commands are in Chinese. This demo runs in one tab. Click **单机开赛** to start a fresh solo round.
 
 **Host locally** with Git and Node.js 22.13+. No npm install or platform account needed.
 
@@ -24,13 +24,17 @@ cd jiangsu-rush
 node server.mjs
 ```
 
-Open the [host desk](http://127.0.0.1:3210/). When [health](http://127.0.0.1:3210/health) returns `"ok":true`, use [the vertical stage](http://127.0.0.1:3210/stage.html) in OBS. Press Ctrl+C to stop.
+When [health](http://127.0.0.1:3210/health) returns `"ok":true`, open the [host desk](http://127.0.0.1:3210/) and [vertical stage](http://127.0.0.1:3210/stage.html). On the host desk, send `加昆山` and click **金龙**. Look for **昆山市 · 金龙 +1200 米**. Use the stage URL in OBS. Press Ctrl+C to stop.
 
 ## Windows and Douyin
 
-**Windows x64** — [Download the ZIP](https://github.com/wind127/jiangsu-rush/releases/latest/download/JiangsuRush-Windows-x64.zip), extract it in full and double-click `启动.cmd`. Open the [host desk](http://127.0.0.1:3210/). For a Wi-Fi event, launch `手机同场.cmd` instead and click 手机助力 to show the QR code. [Release notes and checksums](https://github.com/wind127/jiangsu-rush/releases/latest)
+**Rehearse solo on Windows x64.** [Download the ZIP](https://github.com/wind127/jiangsu-rush/releases/latest/download/JiangsuRush-Windows-x64.zip), verify the [checksum for that release](https://github.com/wind127/jiangsu-rush/releases/latest) and extract the entire archive to a permanent folder. Double-click **`启动.cmd`** and open the [host desk](http://127.0.0.1:3210/). Send `加昆山`, then click **金龙**. You need no platform account or room number. Press **Ctrl+C** in the server window to stop before switching modes.
 
-**Douyin on Windows** — Keep the extracted folder in a permanent location. Run **`创建桌面快捷方式.cmd`** once. Double-click **苏乡冲顶** on the desktop to open the room field, or launch `直播联动.cmd` directly. Enter the number of a room you own or have permission to use, press Enter and start a scored round with 正式开赛. Run `停止联动.cmd` to exit both services. The bundled third-party DyHub reader needs Chrome or Edge. It has been tested with synthetic messages only. Rehearse with your own account before going live. [Setup and screenshots](guide/DYHUB.md)
+**Phones on the same Wi-Fi.** Launch **`手机同场.cmd`** and click **手机助力** (Phone support) on the host desk. Share the QR code only with guests on a trusted network.
+
+**Douyin on Windows.** Launch **`直播联动.cmd`**. For a desktop shortcut, run `创建桌面快捷方式.cmd` once, then double-click **苏乡冲顶**. Enter the number of a room you own or have permission to use. Press Enter or click **连接直播间** (Connect). Wait for **已订阅** (Subscribed), then choose **正式开赛** (Start a scored round). Run `停止联动.cmd` to exit both services.
+
+The bundled third-party DyHub reader needs Chrome or Edge. Platform authorization is separate. Only synthetic messages have been tested. [Rehearse before going live](guide/DYHUB.md).
 
 ## Choose a setup
 
@@ -46,7 +50,7 @@ OBS displays the stage. No platform permissions are bundled. Use `--port 3211` i
 
 ## Host a round
 
-![The host desk shows a vertical stage, chat input, six actions and a live leaderboard.](media/studio.webp)
+[View the host desk at full size](media/studio.webp) · [Watch the race animation](media/banner-en.webp)
 
 | Phone controls | Eight seconds left, 95 teams | A two-team finish |
 | :---: | :---: | :---: |

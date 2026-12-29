@@ -4,14 +4,14 @@
 
 **弹幕刷满地名，谁来分队记分？** 观众发一句 `加昆山`，一只小猫就举着昆山的队旗跑上云栈道。主播和同乡会主持人只管解说，江苏 13 市或 95 个区县的组队、计分、排榜都交给游戏。
 
-[![苏乡冲顶动画，昆山、江宁和广陵在云栈道上争夺榜首。点击试玩](media/banner.webp)](https://wind127.github.io/jiangsu-rush/)
+[![主持台的弹幕框里填着“加昆山”，昆山在江宁和广陵前面领跑。点击查看比赛动画。](media/studio.webp)](media/banner.webp)
 
 ## 快速开始
 
 **一键部署 Prompt**　复制给本机 AI 助手。
 
 ```text
-在本机启动 https://github.com/wind127/jiangsu-rush，验证 /health 后给我主持台和 OBS 地址。
+请按 https://github.com/wind127/jiangsu-rush 的快速开始在本机单机运行，确认 /health 返回 "ok":true、主持台和 OBS 赛场都能打开，返回两个地址，不连接直播间。
 ```
 
 [先试一局](https://wind127.github.io/jiangsu-rush/)，点「发送」加入昆山，再点「金龙」冲一段。网页版只在当前标签页运行，点「单机开赛」可以从零开始。
@@ -24,19 +24,15 @@ cd jiangsu-rush
 node server.mjs
 ```
 
-打开[本机主持台](http://127.0.0.1:3210/)，[健康检查](http://127.0.0.1:3210/health)返回 `"ok":true` 后，即可在 OBS 中打开[竖屏赛场](http://127.0.0.1:3210/stage.html)。按 Ctrl+C 停止。
+[健康检查](http://127.0.0.1:3210/health)返回 `"ok":true` 后，打开[本机主持台](http://127.0.0.1:3210/)和[竖屏赛场](http://127.0.0.1:3210/stage.html)。在主持台发 `加昆山`，再点「金龙」，确认出现「昆山市 · 金龙 +1200 米」。把竖屏赛场地址填入 OBS，按 Ctrl+C 停止服务。
 
 ## Windows 便携版与抖音联动
 
-**Windows x64 免安装版**　[下载 ZIP](https://github.com/wind127/jiangsu-rush/releases/latest/download/JiangsuRush-Windows-x64.zip)，[核对校验和](https://github.com/wind127/jiangsu-rush/releases/latest)，完整解压到一个固定目录。双击 **`创建桌面快捷方式.cmd`**，以后双击桌面上的 **苏乡冲顶**，在自动打开的主持台输入抖音房间号并按回车。等到「已订阅」后点「正式开赛」。
+**Windows x64 单机彩排。** [下载 ZIP](https://github.com/wind127/jiangsu-rush/releases/latest/download/JiangsuRush-Windows-x64.zip)，[核对同一版本的校验和](https://github.com/wind127/jiangsu-rush/releases/latest)，完整解压到一个固定目录。双击 **`启动.cmd`**，打开[本机主持台](http://127.0.0.1:3210/)，发送 `加昆山`，再点「金龙」。无需平台账号或房间号。切换模式前，在服务窗口按 **Ctrl+C** 停止。
 
-也可以直接从解压目录启动。选一种方式即可。
+**手机同场。** 双击 **`手机同场.cmd`**，在主持台点「手机助力」。只向同一可信 Wi-Fi 下的朋友展示二维码。
 
-| 双击 | 接下来做什么 |
-| --- | --- |
-| `启动.cmd` | 打开[本机主持台](http://127.0.0.1:3210/)，单机彩排 |
-| `手机同场.cmd` | 在主持台点「手机助力」，请同一 Wi-Fi 下的朋友扫码 |
-| **`直播联动.cmd`** | 自带 DyHub。填本人或已获授权的抖音房间号，点「连接直播间」，再点「正式开赛」。结束后双击 `停止联动.cmd` |
+**抖音直播。** 双击 **`直播联动.cmd`**。如需桌面入口，先运行一次 `创建桌面快捷方式.cmd`，以后双击桌面上的 **苏乡冲顶**。输入本人或已获授权的抖音房间号，按回车或点「连接直播间」。等到「已订阅」后点「正式开赛」。结束后双击 `停止联动.cmd` 关闭两个服务。
 
 联动需要本机 Chrome 或 Edge。第三方工具 DyHub 通过网页接收互动，未附带平台授权。已用合成消息验证，真实账号和房间尚未实测。开播前请先[按图彩排](guide/DYHUB.md)。
 
@@ -54,7 +50,7 @@ OBS 浏览器源只显示画面。普通模式端口占用可用 `--port 3211`�
 
 ## 试着主持一局
 
-![左侧是观众看到的赛场，右侧主持台能选队、放道具、暂停和查榜](media/studio.webp)
+[查看主持台原图](media/studio.webp) · [看比赛动画](media/banner.webp)
 
 > “昆山先上了！江宁的朋友发个「加江宁」，再来一句「加油」，就够放锦鲤了。还剩十秒，谁能守住第一？”
 
